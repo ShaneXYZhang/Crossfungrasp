@@ -4,902 +4,1285 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Primary Meta Tags -->
-  <meta name="title" content="CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis">
-  <meta name="description" content="CrossFunGrasp synthesizes functional grasps for dexterous hands with different kinematic structures by aligning human contacts according to finger roles and optimizing grasp stability under functional constraints.">
-  <meta name="keywords" content="functional grasp, dexterous grasping, cross-embodiment, grasp synthesis, contact map, robot hand">
-  <!-- TODO: Replace with the author names after the review period -->
-  <meta name="author" content="Anonymous Authors">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
+  <!-- =====================================================================
+       The page is anonymous for double-anonymous review.
+       Before publishing: replace PAGE_URL with the page's address.
+       After the review: search this file for "TODO".
+       ===================================================================== -->
 
-  <!-- Open Graph / Facebook -->
+  <title>CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability</title>
+  <meta name="description" content="CrossFunGrasp synthesizes functional grasps for dexterous hands with different kinematics. Without training on any robot hand, it reaches an average functional success rate of 80.0% on nine objects and three hands.">
+  <meta name="keywords" content="functional grasping, dexterous grasping, cross-embodiment, grasp synthesis, contact map, Shadow Hand, Allegro Hand, X-Hand">
+  <meta name="author" content="Anonymous Authors">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Link previews -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CrossFunGrasp">
   <meta property="og:title" content="CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis">
-  <meta property="og:description" content="Functional grasps for dexterous hands with different kinematic structures, without training on any robot hand.">
-  <!-- TODO: Replace with the page URL once it is online -->
-  <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE">
-  <!-- TODO: Create a 1200x630px preview image and update the path -->
-  <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta property="og:description" content="One finger operates the object while the others hold it, on dexterous hands with different kinematics. No training on any robot hand.">
+  <meta property="og:url" content="PAGE_URL/">
+  <meta property="og:image" content="PAGE_URL/static/images/social_preview.png?v=1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CrossFunGrasp - Research Preview">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="functional grasp">
-  <meta property="article:tag" content="dexterous grasping">
-
-  <!-- Twitter -->
+  <meta property="og:image:alt" content="A Shadow Hand grasps a power drill. CEDex holds it without touching the trigger, and CrossFunGrasp places the index finger on the trigger">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis">
-  <meta name="twitter:description" content="Functional grasps for dexterous hands with different kinematic structures, without training on any robot hand.">
-  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta name="twitter:description" content="One finger operates the object while the others hold it, on dexterous hands with different kinematics. No training on any robot hand.">
+  <meta name="twitter:image" content="PAGE_URL/static/images/social_preview.png?v=1">
 
-  <!-- Academic/Research Specific -->
+  <!-- Google Scholar. TODO (after the review): add citation_author and citation_author_institution lines, as well as citation_arxiv_id -->
   <meta name="citation_title" content="CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability">
-  <!-- TODO: One citation_author line per author after the review period -->
-  <meta name="citation_author" content="Anonymous Authors">
   <meta name="citation_publication_date" content="2026">
-  <meta name="citation_journal_title" content="IEEE Robotics and Automation Letters">
-  <!-- <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf"> -->
 
-  <meta name="theme-color" content="#D55E00">
-  <meta name="msapplication-TileColor" content="#D55E00">
+  <link rel="canonical" href="PAGE_URL/">
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico?v=1">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png?v=1">
+  <link rel="preload" as="font" type="font/woff2" href="static/fonts/source-serif-4-roman.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="static/fonts/inter-latin.woff2" crossorigin>
 
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-  <title>CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis</title>
-  <meta name="claude:search" content="Academic project page for CrossFunGrasp, a method for cross-embodiment functional grasp synthesis with dexterous robot hands, built on the Academic Project Page Template. Visitors watch the teaser and the full video, step through the method figure, switch contact maps, compare six methods on three hands, browse turntable clips on 21 objects and view real-robot trials. White Bulma-style page with orange highlights and a BibTeX block.">
-
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
-
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <!-- Academicons (the arXiv icon), needed once the arXiv button below is enabled -->
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
-  </noscript>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <!-- Adobe PDF viewer, only needed by the poster module (commented out below)
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script> -->
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
-  <script defer src="static/js/index.js"></script>
-
-  <!-- Structured Data for Academic Papers -->
+  <script>document.documentElement.className += " js";</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability",
-    "description": "CrossFunGrasp synthesizes functional grasps for dexterous hands with different kinematic structures.",
-    "author": [{ "@type": "Person", "name": "Anonymous Authors" }],
+    "description": "CrossFunGrasp synthesizes functional grasps for dexterous hands with different kinematics. Without training on any robot hand, it reaches an average functional success rate of 80.0% on nine objects and three hands.",
     "datePublished": "2026",
-    "keywords": ["functional grasp", "dexterous grasping", "cross-embodiment", "grasp synthesis"],
-    "isAccessibleForFree": true
+    "keywords": ["functional grasping", "dexterous grasping", "cross-embodiment", "grasp synthesis"],
+    "url": "PAGE_URL/",
+    "image": "PAGE_URL/static/images/social_preview.png?v=1"
   }
   </script>
+
+  <style>
+    /* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+    @font-face { font-family: "Source Serif 4"; src: url("static/fonts/source-serif-4-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Source Serif 4"; src: url("static/fonts/source-serif-4-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("static/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+    /* ---------- Tokens ---------- */
+    :root {
+      --page: #ffffff;
+      --ink: #111214;        /* all text, axes */
+      --faint: #8c8d92;      /* outlines of unselected markers */
+      --rule: rgba(24, 25, 27, .13);   /* hairlines */
+      --edge: rgba(24, 25, 27, .24);   /* outlines of buttons */
+      --panel: #f2f2f4;      /* light fills: code block, chart tracks */
+      --contact: #d55e00;    /* the functional finger in the renders; CrossFunGrasp */
+      --context: #909196;    /* the other methods in the charts */
+      --key: #c4262e;        /* "Cross-Embodiment Functional Grasp" in the title */
+      --screen: #0d0d0d;     /* the black cloth behind the real robot */
+      --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --pad: clamp(1.25rem, 4.4vw, 3.5rem);
+      --radius: 10px;
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    img, video, svg { display: block; max-width: 100%; }
+    h1, h2, h3, p, figure, ol, ul, pre, dl { margin: 0; }
+    a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    a:hover { text-decoration-color: var(--contact); }
+    :focus-visible { outline: 2px solid var(--contact); outline-offset: 3px; border-radius: 4px; }
+    ::selection { background: rgba(213, 94, 0, .2); color: var(--ink); }
+    sub, sup { font-size: .68em; line-height: 0; }
+    .m { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.1em; line-height: 1; white-space: nowrap; }   /* a symbol of the task specification, such as F */
+    .m.v { font-weight: 700; }   /* the pressing direction d is a vector */
+    .wrap { max-width: calc(1200px + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--page); padding: .6rem 1rem; z-index: 10; }
+    .skip:focus { left: var(--pad); top: .75rem; }
+
+    /* ---------- Buttons ---------- */
+    .btn { display: inline-flex; align-items: center; font: 600 .92rem/1 var(--sans); padding: .78rem 1.2rem; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; }
+    .btn:hover { border-color: var(--ink); }
+    .btn--solid { background: var(--ink); border-color: var(--ink); color: var(--page); }
+    .btn--solid:hover { background: #3a3b3f; border-color: #3a3b3f; }
+    .btn[aria-disabled="true"] { color: var(--faint); border-style: dashed; cursor: default; background: transparent; }
+    .btn[aria-disabled="true"]:hover { border-color: var(--edge); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: clamp(2rem, 4.2vw, 3.25rem); }
+    .title { font: 600 clamp(1.55rem, 3.9vw, 3rem)/1.1 var(--serif); letter-spacing: -.018em; color: var(--ink); max-width: 25em; text-wrap: balance; }
+    .title-key { color: var(--key); }
+    /* authors on top, then the review note beside the buttons */
+    .hero-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5rem; row-gap: .45rem; align-items: center; margin-top: clamp(1.2rem, 2.4vw, 1.75rem); }
+    .hero-meta .authors { grid-column: 1 / -1; font-size: 1.14rem; line-height: 1.6; text-wrap: balance; margin-bottom: .15rem; }
+    .lede { font-size: clamp(1.15rem, 1.75vw, 1.42rem); line-height: 1.45; letter-spacing: -.004em; color: var(--ink); max-width: 27em; text-wrap: pretty; }
+    .compare-foot { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.2727%; row-gap: 1.5rem; margin-top: 1rem; align-items: start; }
+    .compare-foot .caption { margin-top: 0; max-width: 30em; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; grid-column: 2; grid-row: 2; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .authors { color: var(--ink); }
+    .authors span { white-space: nowrap; }
+    .authors a { text-decoration: none; }
+    .authors a:hover { text-decoration: underline; }
+    .affil { color: var(--ink); font-size: 1rem; line-height: 1.55; grid-column: 1; grid-row: 2; }
+
+    .compare { margin-top: clamp(1.6rem, 3.2vw, 2.4rem); }
+    .compare-labels { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.2727%; margin-bottom: .65rem; }
+    .who { display: inline-flex; align-items: center; gap: .55rem; font: 600 .95rem/1.25 var(--sans); color: var(--ink); }
+    .who::before { content: ""; flex: none; width: .68rem; height: .68rem; border-radius: 50%; }
+    .who--open::before { border: 2px solid var(--context); }
+    .who--cr::before { background: var(--contact); }
+    .compare-stage { position: relative; }
+    .compare-stage video { width: 100%; height: auto; aspect-ratio: 1440 / 640; }
+    .who--float { display: none; position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+    .compare.is-tall .compare-labels { grid-template-columns: 1fr; }
+    .compare.is-tall .compare-labels .who--cr { display: none; }
+    .compare.is-tall .who--float { display: inline-flex; }
+    .compare.is-tall .compare-stage video { aspect-ratio: 720 / 1360; }
+    .caption { font-size: .92rem; line-height: 1.55; color: var(--ink); margin-top: .9rem; }
+
+    /* ---------- Screens (every framed video) ---------- */
+    .screen { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--screen); }
+    .screen video { width: 100%; height: auto; }
+    .screen--white { background: #fff; box-shadow: 0 0 0 1px var(--rule); }   /* the renders, on white */
+    .bigplay { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(13, 13, 13, .06); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+    .bigplay span { width: clamp(4rem, 8vw, 5.5rem); aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px var(--rule), 0 6px 20px rgba(24, 25, 27, .18); transition: transform .15s; }
+    .bigplay:hover span { transform: scale(1.06); }
+    .bigplay svg { width: 34%; height: 34%; fill: currentColor; margin-left: 6%; }
+    .pp { position: absolute; right: .6rem; bottom: .6rem; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: 50%; background: rgba(13, 13, 13, .7); color: #f4f4f5; display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .15s; }
+    .pp svg { width: .8rem; height: .8rem; fill: currentColor; }
+    .pp .i-play { display: none; }
+    .pp[aria-pressed="true"] .i-play { display: block; }
+    .pp[aria-pressed="true"] .i-pause { display: none; }
+    .has-pp:hover .pp, .pp:focus-visible, .pp[aria-pressed="true"] { opacity: 1; }
+    @media (hover: none) { .pp { opacity: .9; } }
+
+    /* ---------- Acts ---------- */
+    .act { padding-top: clamp(4.75rem, 11vw, 9.5rem); }
+    .act-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2rem, 7vw, 7rem); row-gap: 1.25rem; align-items: start; margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
+    .statement { font: 600 clamp(1.85rem, 3.5vw, 2.9rem)/1.12 var(--serif); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+    .prose p + p { margin-top: 1em; }
+    .prose { max-width: 36em; }
+    .prose strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Pills that pick what a figure shows ---------- */
+    .readout-title { font-weight: 600; color: var(--ink); font-size: .95rem; }
+    .stair-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .6rem; }
+    .stair-step { font: 500 .82rem/1 var(--sans); padding: .5rem .8rem; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--ink); cursor: pointer; }
+    .stair-step:hover { border-color: var(--ink); color: var(--ink); }
+    .stair-step[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+    .stair-step .m { font-size: 1.15em; margin-right: .3em; }
+    .stair-nav[hidden] { display: none; }
+    .nav-label { font-size: .82rem; min-width: 3.6rem; }
+    /* the texts of a figure share one cell, which keeps the height of the longest */
+    .states { display: grid; margin-top: .9rem; font-size: .98rem; }
+    .states > * { grid-area: 1 / 1; }
+    .js .states > :not(.is-on) { visibility: hidden; }
+    html:not(.js) .states > * { grid-area: auto; }
+    html:not(.js) .states > * + * { margin-top: .6rem; }
+    .states b { font-weight: 600; }
+    .caption.states { font-size: .92rem; }
+
+    .sheet { margin-top: clamp(2.5rem, 5.5vw, 4.5rem); }
+    .sheet-paper { display: block; background: #fff; border-radius: var(--radius); padding: clamp(.6rem, 2vw, 1.75rem); box-shadow: 0 0 0 1px var(--rule); }
+    .sheet-paper img { width: 100%; height: auto; }
+
+    /* ---------- Task: the power drill ---------- */
+    .task { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 6vw, 5.5rem); row-gap: 1.5rem; align-items: center; border-block: 1px solid var(--rule); padding-block: clamp(1.5rem, 3.5vw, 2.75rem); }
+    .task-view { display: grid; justify-items: center; }
+    .task-stage { position: relative; width: 100%; max-width: 34rem; aspect-ratio: 1; }
+    .task-stage .panel { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
+    .task-stage .panel.is-on { opacity: 1; }
+    .ov { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .ov g { opacity: 0; transition: opacity .25s; }
+    .ov g.is-on { opacity: 1; }
+    .ov .rg { fill: none; stroke-width: 7; }
+    .ov line { stroke: var(--ink); stroke-width: 9; }
+    .ov text { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 76px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 16px; stroke-linejoin: round; }
+    .ov text.v { font-weight: 700; }
+    .task-inset { position: absolute; right: 1%; bottom: 2%; width: 33%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid #9e3d00; object-fit: cover; opacity: 0; transition: opacity .25s; }
+    .task-inset.is-on { opacity: 1; }
+    .task-view .stair-nav { justify-content: center; }
+    .task-read .states { max-width: 28em; min-height: 6.5em; align-content: start; }
+    .task-caption { grid-column: 1 / -1; margin-top: 0; }
+
+    /* ---------- Method: the pipeline ---------- */
+    .pipe-stage { position: relative; overflow: hidden; border-radius: 4px; }
+    .js .pipe-stage { cursor: pointer; }
+    .spot { position: absolute; left: 1.4%; top: 3.6%; width: 35.6%; height: 92.8%; border: 3px solid var(--contact); border-radius: 10px; box-shadow: 0 0 0 200vmax rgba(255, 255, 255, .74); pointer-events: none; opacity: 0; transition: left .35s, top .35s, width .35s, height .35s, opacity .25s; }
+    .spot.is-on { opacity: 1; }
+    .pipe-switch { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+    .switch-panel .panel-title { font: 600 1.05rem/1.35 var(--sans); }
+    .switch-panel .panel-title + .prose { margin-top: .6rem; }
+
+    /* ---------- Contacts: rotating maps and the task filter ---------- */
+    .cmaps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 6vw, 5.5rem); row-gap: 2rem; align-items: start; }
+    .cmaps-screens { max-width: 26rem; }
+    .cmaps-screens video { aspect-ratio: 3 / 4; object-fit: cover; object-position: 100% 50%; }
+    .cmaps-ctrl .stair-nav:first-child { margin-top: 0; }
+    .cmaps-ctrl .states { max-width: 30em; }
+    .cmaps-filter { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+    .cmaps-filter .meters { margin-top: .9rem; gap: .45rem; }
+    .meter-row--fill .meter-fill { background: var(--contact); }
+    .meter-row.meter-row--stack { grid-template-columns: minmax(0, 1fr) 3.2rem; row-gap: .3rem; }
+    .meter-row--stack > :first-child { grid-column: 1 / -1; }
+    .maps7 .sheet-paper { max-width: 54rem; margin-inline: auto; }
+    .maps7-stage { display: grid; }
+    .maps7-stage img { grid-area: 1 / 1; }
+    .js .maps7-stage img { opacity: 0; transition: opacity .3s; }
+    .js .maps7-stage img.is-on { opacity: 1; }
+    html:not(.js) .maps7-stage img { grid-area: auto; }
+    .maps7-legend { margin-top: .6rem; }
+    .maps7 .stair-nav, .maps7 .caption { max-width: 54rem; margin-inline: auto; }
+    .maps7 .stair-nav { margin-top: 1rem; }
+
+    /* ---------- Mapping ---------- */
+    .map-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; column-gap: clamp(.75rem, 2.5vw, 2rem); }
+    .map-pair figure { display: grid; justify-items: center; gap: .6rem; }
+    .map-pair img { width: auto; max-width: 100%; height: clamp(11rem, 25vw, 19rem); object-fit: contain; }
+    .map-pair figcaption { font-size: .9rem; font-weight: 600; text-align: center; }
+    .map-arrow { align-self: center; display: grid; justify-items: center; gap: .35rem; font-size: .82rem; padding-bottom: 2rem; }
+    .map-arrow svg { width: 2.8rem; height: .9rem; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); font-size: .88rem; }
+    .legend > span { display: inline-flex; align-items: center; gap: .45rem; }
+    .sw { display: inline-flex; gap: 2px; }
+    .sw i { width: .85rem; height: .85rem; border-radius: 2px; }
+    .legend-note { flex-basis: 100%; }
+
+    /* ---------- Grasps: nine objects ---------- */
+    .gallery-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: 1.1rem; }
+    .gallery-bar .stair-nav { margin-top: 0; }
+    .tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.9rem, 2.2vw, 1.6rem) clamp(.6rem, 1.8vw, 1.25rem); }
+    .tile video { aspect-ratio: 5 / 4; object-fit: cover; object-position: 0% 50%; }
+    .tile-name { margin-top: .55rem; font-size: .95rem; font-weight: 600; line-height: 1.35; }
+    .tile-name span { display: block; font-weight: 400; font-size: .86rem; }
+    .after-chart { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .wide { overflow-x: auto; scrollbar-width: thin; }
+    .wide .screen { min-width: 46rem; }
+
+    /* ---------- Metric definitions ---------- */
+    .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.5rem); row-gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+    .metrics div { border-top: 1px solid var(--rule); padding-top: .85rem; font-size: .92rem; line-height: 1.5; }
+    .metrics dt { font-weight: 600; font-size: 1rem; }
+    .metrics dd { margin: .3rem 0 0; }
+
+    /* ---------- Results: meter list ---------- */
+    .meters { display: grid; gap: clamp(1.4rem, 2.6vw, 2rem); position: relative; }
+    .meter-group h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font: 600 1rem/1.3 var(--sans); color: var(--ink); margin-bottom: .5rem; }
+    .meter-group h3 span { font-weight: 400; font-size: .88rem; color: var(--ink); }
+    .meter-row { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) 2.7rem; column-gap: .9rem; align-items: center; padding: .3rem 0; font-size: .92rem; color: var(--ink); border-radius: 4px; }
+    .meters--wide .meter-row { grid-template-columns: 8.4rem minmax(0, 1fr) 2.7rem; }
+    .meter-track { height: 10px; background: var(--panel); border-radius: 0 4px 4px 0; }
+    .meter-fill { display: block; height: 100%; width: calc(var(--v) * 1%); min-width: 2px; background: var(--context); border-radius: 0 4px 4px 0; }
+    .meter-val { text-align: right; font-variant-numeric: tabular-nums; }
+    .meter-row--cr { color: var(--ink); font-weight: 600; }
+    .meter-row--cr .meter-fill { background: var(--contact); }
+    .meters.is-hot .meter-row { opacity: .45; }
+    .meters.is-hot .meter-row.is-hot { opacity: 1; }
+    .tip { position: absolute; z-index: 2; left: 0; top: 0; max-width: 17rem; padding: .6rem .75rem; border-radius: 8px; background: var(--ink); color: #d5d6d9; font-size: .82rem; line-height: 1.4; pointer-events: none; box-shadow: 0 6px 18px rgba(24, 25, 27, .14); }
+    .tip b { display: block; color: #fff; font-size: .95rem; }
+    .tip[hidden] { display: none; }
+    .numbers { margin-top: 1.4rem; font-size: .9rem; overflow-x: auto; }
+    .numbers summary { cursor: pointer; color: var(--ink); width: fit-content; }
+    .numbers summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .numbers .tbl { margin-top: .9rem; }
+    .tbl { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .9rem; }
+    .tbl th, .tbl td { text-align: right; padding: .45rem .5rem; border-bottom: 1px solid var(--rule); font-weight: 400; white-space: nowrap; }
+    .tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 0; white-space: normal; }
+    .tbl thead th { color: var(--ink); font-size: .82rem; }
+    .tbl .is-ours th, .tbl .is-ours td { font-weight: 600; }
+    .tbl .is-total th, .tbl .is-total td { border-bottom: 0; font-weight: 600; }
+    .tbl--wide { min-width: 46rem; }
+    .tbl caption { caption-side: bottom; text-align: left; font-size: .85rem; line-height: 1.5; padding-top: .7rem; white-space: normal; }
+
+    /* ---------- Results: six methods side by side ---------- */
+    .qual { margin-top: clamp(3rem, 6vw, 4.5rem); }
+    .qual-bar { display: grid; gap: .5rem; }
+    .qual-bar .stair-nav { margin-top: 0; }
+    .qual-row { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.5rem, 1.4vw, 1rem); margin-top: 1.2rem; }
+    .qual-cell img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); background: #fff; }
+    .qual-name { margin-top: .5rem; font-size: .88rem; font-weight: 600; line-height: 1.3; }
+    .qual-cell--ours .qual-name { display: flex; align-items: center; gap: .4rem; }
+    .qual-cell--ours .qual-name::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: var(--contact); }
+    .qual-fcd { font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+    /* ---------- Tabs ---------- */
+    .switch { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1.5rem, 4.5vw, 4rem); row-gap: 1.25rem; align-items: start; }
+    .switch-list { display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); }
+    .switch-tab { position: relative; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--rule); padding: 1.05rem .5rem 1.05rem 1.5rem; cursor: pointer; }
+    .switch-tab::before { content: ""; position: absolute; left: .1rem; top: 1.5rem; width: .62rem; height: .62rem; border-radius: 50%; border: 1.5px solid var(--faint); }
+    .switch-tab b { display: block; font: 600 1.05rem/1.3 var(--sans); }
+    .switch-tab span { display: block; font-size: .88rem; margin-top: .25rem; }
+    .switch-tab:hover::before { border-color: var(--ink); }
+    .switch-tab[aria-selected="true"] { color: var(--ink); }
+    .switch-tab[aria-selected="true"]::before { background: var(--contact); border-color: var(--contact); }
+    .switch-tab[aria-selected="true"] span { color: var(--ink); }
+    .switch-panel[hidden] { display: none; }
+    html:not(.js) .switch-panel + .switch-panel { margin-top: 2.5rem; }
+    .switch-panel .prose { margin-top: 1.1rem; max-width: 44em; }
+    .switch-panel .compare { margin-top: 0; }
+
+    /* ---------- Real robot ---------- */
+    .real-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.1rem); max-width: 42rem; }
+    .real-pair video, .real-pair img, .trio video, .trio img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0%; }
+    .photo { border-radius: var(--radius); overflow: hidden; background: var(--screen); }
+    .media-label { margin-top: .5rem; font-size: .86rem; }
+    .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.1rem); max-width: 56rem; }
+    .trio-wrap .caption { max-width: 44em; }
+
+    /* ---------- Full video: chapters ---------- */
+    .chapters { margin-top: 1rem; }
+    .chapters .stair-step b { font-weight: 600; font-variant-numeric: tabular-nums; margin-right: .4em; }
+
+    /* ---------- Citation and abstract ---------- */
+    .bib pre { font: 400 .8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: var(--ink); background: var(--panel); border-radius: var(--radius); padding: 1.1rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bib-copy { margin-top: .8rem; }
+    .abstract { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+    .abstract summary { cursor: pointer; color: var(--ink); width: fit-content; font-weight: 600; font-size: .98rem; }
+    .abstract summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .abstract p { margin-top: .9rem; font-size: .98rem; }
+
+    .foot { margin-top: clamp(3rem, 7vw, 5.5rem); background: linear-gradient(var(--rule), var(--rule)) var(--pad) 0 / calc(100% - 2 * var(--pad)) 1px no-repeat; padding-block: 1.75rem 2.5rem; font-size: .88rem; color: var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+    .foot a { color: var(--ink); }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 860px) {
+      .act-head, .task, .switch, .compare-foot, .cmaps, .hero-meta { grid-template-columns: minmax(0, 1fr); }
+      .affil, .actions { grid-column: 1; grid-row: auto; }
+      .actions { justify-content: flex-start; margin-top: .6rem; }
+      .task-read .states { min-height: 0; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qual-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .switch-list { flex-direction: row; overflow-x: auto; gap: .5rem; border: 0; padding-bottom: .25rem; scrollbar-width: none; }
+      .switch-list::-webkit-scrollbar { display: none; }
+      .switch-tab { flex: none; border: 1px solid var(--edge); border-radius: 999px; padding: .6rem 1rem; }
+      .switch-tab::before, .switch-tab span { display: none; }
+      .switch-tab b { font-size: .92rem; }
+      .switch-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 1rem; }
+      .hero-meta .authors { font-size: 1.06rem; }
+      .affil { font-size: .95rem; }
+      .meter-row { grid-template-columns: 4.9rem minmax(0, 1fr) 2.5rem; column-gap: .6rem; font-size: .88rem; }
+      .meters--wide .meter-row { grid-template-columns: 7.2rem minmax(0, 1fr) 2.5rem; }
+      .meter-row.meter-row--stack { grid-template-columns: minmax(0, 1fr) 3rem; }
+      .tiles { column-gap: .5rem; }
+      .tile-name { font-size: .82rem; }
+      .tile-name span { font-size: .76rem; }
+      .metrics { grid-template-columns: minmax(0, 1fr); }
+      .ov text { font-size: 92px; stroke-width: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pp, .spot, .task-stage .panel, .ov g, .task-inset, .maps7-stage img { transition: none; }
+    }
+  </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+<header class="hero wrap">
+  <h1 class="title">CrossFunGrasp: <span class="title-key">Cross-Embodiment Functional Grasp</span> Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability</h1>
 
-  <!-- More Works Dropdown: disabled during double-anonymous review, since it would name the lab.
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 1</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2024</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
+  <div class="hero-meta">
+    <!-- TODO (after the review): replace with the authors, e.g. <span>Name<sup>1</sup>,</span>, and add their affiliations -->
+    <p class="authors">Anonymous Authors</p>
+    <p class="affil">Under review at IEEE Robotics and Automation Letters</p>
+    <p class="actions">
+      <a class="btn btn--solid" href="https://arxiv.org/abs/ARXIV_ID" data-paper>Paper</a>
+      <!-- TODO (after the review): <a class="btn" href="https://github.com/...">Code</a> -->
+      <a class="btn" aria-disabled="true">Code coming soon</a>
+      <a class="btn" href="#video">Video</a>
+      <a class="btn" href="#cite">Cite</a>
+    </p>
+  </div>
+
+  <figure class="compare" data-layout>
+    <div class="compare-labels" aria-hidden="true">
+      <span class="who who--open">CEDex</span>
+      <span class="who who--cr">CrossFunGrasp</span>
+    </div>
+    <div class="compare-stage has-pp">
+      <video class="clip" autoplay muted loop playsinline preload="auto"
+             poster="static/images/poster_hero_wide.jpg?v=1"
+             data-wide="static/videos/hero_wide.mp4?v=1" data-wide-poster="static/images/poster_hero_wide.jpg?v=1" data-wide-still="static/images/poster_hero_wide_end.jpg?v=1"
+             data-tall="static/videos/hero_tall.mp4?v=1" data-tall-poster="static/images/poster_hero_tall.jpg?v=1" data-tall-still="static/images/poster_hero_tall_end.jpg?v=1"
+             data-current="static/videos/hero_wide.mp4?v=1"
+             aria-describedby="hero-cap">
+        <source src="static/videos/hero_wide.mp4?v=1" type="video/mp4">
+      </video>
+      <span class="who who--cr who--float" aria-hidden="true">CrossFunGrasp</span>
+    </div>
+  </figure>
+  <div class="compare-foot">
+    <p class="caption" id="hero-cap">Grasps of a power drill by the Shadow Hand, synthesized from the same human contact maps and tested under external forces in Isaac Gym. Without finger roles, every finger of CEDex holds the drill and the trigger remains untouched. CrossFunGrasp places its functional finger (orange) on the trigger.</p>
+    <p class="lede">CrossFunGrasp synthesizes functional grasps, in which one finger operates the object while the other fingers hold it. It works on dexterous hands with different kinematics, without training on any robot hand.</p>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ Task ============================ -->
+  <section class="act wrap" id="task-act" aria-labelledby="task-h">
+    <div class="act-head">
+      <h2 class="statement" id="task-h">One finger operates, the others hold</h2>
+      <div class="prose">
+        <p>A dexterous hand grasps an object in order to use it. The use of the object is described by a task specification with four elements, namely the functional part <span class="m">F</span>, the forbidden region <span class="m">N</span>, the pressing direction <span class="m v">d</span> and the functional finger <span class="m">f*</span>.</p>
+        <p>Functional grasp synthesis is formulated as the optimization of grasp stability under functional constraints, in which the fingertip region of the functional finger stays within 5&nbsp;mm of <span class="m">F</span> and the hand neither penetrates the object nor touches <span class="m">N</span>.</p>
       </div>
     </div>
-  </div>
-  -->
 
-  <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-2 publication-title">CrossFunGrasp: <span class="title-highlight">Cross-Embodiment Functional Grasp</span> Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with the authors and their links after the review period -->
-              <span class="author-block">Anonymous Authors</span>
-            </div>
+    <figure class="task" id="task">
+      <div class="task-view">
+        <div class="task-stage">
+          <img class="panel is-on" src="static/images/task_spec.webp?v=1" width="1000" height="1000" alt="(a) The point cloud of the power drill with the trigger in orange and the chuck in dark gray.">
+          <img class="panel" src="static/images/task_grasp.webp?v=1" width="1000" height="1000" loading="lazy" alt="(b) The X-Hand grasps the drill with the index finger, shown in orange, on the trigger. The other fingers hold the handle.">
+          <svg class="ov" viewBox="0 0 1400 1400" aria-hidden="true" focusable="false">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111214"/></marker></defs>
+            <g class="is-on" data-k="F" data-p="0" data-d="1"><circle class="rg" cx="694.9" cy="614.2" r="46" stroke="#d55e00"/><text x="752" y="716">F</text></g>
+            <g class="is-on" data-k="d" data-p="0" data-d="1"><line x1="531.5" y1="689.8" x2="660" y2="630.4" marker-end="url(#ah)"/><text class="v" x="458" y="772">d</text></g>
+            <g class="is-on" data-k="N" data-p="0" data-d="1"><circle class="rg" cx="318" cy="430.7" r="88" stroke="#3b4048"/><text x="226" y="316">N</text></g>
+            <g data-k="f" data-p="1" data-d="1"><ellipse class="rg" cx="720" cy="646" rx="205" ry="84" transform="rotate(-8 720 646)" stroke="#d55e00"/><text x="452" y="806">f*</text></g>
+            <g data-k="A" data-p="1" data-d="0"><circle class="rg" cx="789.3" cy="652.6" r="54" stroke="#9e3d00"/><circle cx="850.6" cy="629.6" r="10" fill="#9e3d00"/></g>
+            <g data-k="T" data-p="1" data-d="1"><circle class="rg" cx="955" cy="550" r="42" stroke="#377eb8"/><text x="1010" y="508">T</text></g>
+          </svg>
+          <img class="task-inset" src="static/images/task_inset.webp?v=1" width="600" height="600" loading="lazy" alt="Close-up of the fingertip region of the index finger on the trigger.">
+        </div>
+        <div class="stair-nav" role="group" aria-label="Panel of the figure" hidden>
+          <button class="stair-step" type="button" data-panel="0" aria-pressed="true">(a) Task specification</button>
+          <button class="stair-step" type="button" data-panel="1" aria-pressed="false">(b) Functional grasp</button>
+        </div>
+      </div>
 
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">Under review at IEEE Robotics and Automation Letters</span>
-            </div>
+      <div class="task-read">
+        <p class="readout-title">Task specification of the power drill</p>
+        <div class="stair-nav" role="group" aria-label="Terms of the task specification" hidden>
+          <button class="stair-step" type="button" data-term="F" aria-pressed="false"><span class="m">F</span>Functional part</button>
+          <button class="stair-step" type="button" data-term="d" aria-pressed="false"><span class="m v">d</span>Pressing direction</button>
+          <button class="stair-step" type="button" data-term="N" aria-pressed="false"><span class="m">N</span>Forbidden region</button>
+          <button class="stair-step" type="button" data-term="f" aria-pressed="false"><span class="m">f*</span>Functional finger</button>
+          <button class="stair-step" type="button" data-term="A" aria-pressed="false">Fingertip region</button>
+          <button class="stair-step" type="button" data-term="T" aria-pressed="false"><span class="m">T</span>Wrist pose</button>
+        </div>
+        <div class="states" aria-live="polite">
+          <p class="is-on" data-s="all0">In (a), the functional part <span class="m">F</span> is the trigger, the pressing direction <span class="m v">d</span> points into it and the forbidden region <span class="m">N</span> is the chuck. The functional finger <span class="m">f*</span> is the index finger.</p>
+          <p data-s="all1">In (b), the functional finger <span class="m">f*</span> of the X-Hand operates <span class="m">F</span> through its fingertip region, the supporting fingers hold the drill and the hand does not touch <span class="m">N</span>.</p>
+          <p data-s="F"><b>Functional part <span class="m">F</span>.</b> The region of the object to be operated, here the trigger.</p>
+          <p data-s="d"><b>Pressing direction <span class="m v">d</span>.</b> The direction that points into the object at <span class="m">F</span>.</p>
+          <p data-s="N"><b>Forbidden region <span class="m">N</span>.</b> The region that should not be touched by the hand, here the chuck.</p>
+          <p data-s="f"><b>Functional finger <span class="m">f*</span>.</b> The finger that operates <span class="m">F</span>, here the index finger. The other fingers are the supporting fingers, which hold the object.</p>
+          <p data-s="A"><b>Fingertip region.</b> The part of the distal link of <span class="m">f*</span> within 25&nbsp;mm of the fingertip, through which <span class="m">f*</span> operates <span class="m">F</span>. The circle enlarges it.</p>
+          <p data-s="T"><b>Wrist pose <span class="m">T</span>.</b> Together with the joint angles of the hand, it forms the grasp configuration.</p>
+        </div>
+      </div>
+      <figcaption class="caption task-caption">(a) The task specification of the YCB power drill on its point cloud. (b) A functional grasp of the X-Hand. Select a term to locate it in the figure.</figcaption>
+    </figure>
+  </section>
 
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- TODO: Add the paper link and remove "disabled" -->
-                <span class="link-block">
-                  <a class="external-link button is-normal is-rounded is-dark" disabled title="Available after the review period">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper (coming soon)</span>
-                  </a>
-                </span>
+  <!-- ============================ Method ============================ -->
+  <section class="act wrap" id="method" aria-labelledby="method-h">
+    <div class="act-head">
+      <h2 class="statement" id="method-h">Finger roles, from the human grasp to the robot hand</h2>
+      <div class="prose">
+        <p>CrossFunGrasp aligns human contacts with diverse hand kinematics according to finger roles while optimizing grasp stability under functional constraints.</p>
+        <p>It separates the operating contacts of a human grasp from its holding contacts, aligns the functional finger with the functional part and uses the holding contacts as a prior for the supporting fingers. No robot hand is used in training.</p>
+      </div>
+    </div>
 
-                <!-- Supplementary material, not used
-                <span class="link-block">
-                  <a href="static/pdfs/supplementary_material.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Supplementary</span>
-                  </a>
-                </span>
-                -->
+    <figure class="pipe" id="pipe">
+      <div class="sheet-paper">
+        <div class="pipe-stage">
+          <img src="static/images/fig3_pipeline.webp?v=1" width="2800" height="1176" loading="lazy" alt="Overview of CrossFunGrasp. (a) Functional human contact generation: a CVAE trained on human grasps from AffordPose and OakInk predicts per-point contact, part and role maps, and a task filter selects a functional map and the functional finger from 64 samples. (b) Functional contact alignment with hand kinematics: the functional finger is drawn to the functional part and the supporting fingers to the holding contacts through finger mapping and grasp optimization. (c) Grasp stability under functional constraints: placement, stability optimization and contact closing. (d) Functional grasps of the X-Hand, the Shadow Hand and the Allegro Hand on a trigger sprayer.">
+          <span class="spot" aria-hidden="true"></span>
+        </div>
+      </div>
+      <figcaption class="caption">The pipeline, Fig. 3 of the paper. Select a stage below or click a panel of the figure. <a href="static/images/fig3_pipeline.webp?v=1" target="_blank" rel="noopener">Open the figure at full size</a>.</figcaption>
+    </figure>
 
-                <!-- TODO: Add the GitHub repository link and remove "disabled" -->
-                <span class="link-block">
-                  <a class="external-link button is-normal is-rounded is-dark" disabled title="Code and data will be released">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code (coming soon)</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="#video" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-video"></i></span>
-                    <span>Video</span>
-                  </a>
-                </span>
-
-                <!-- TODO: Enable after the arXiv release
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="ai ai-arxiv"></i></span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                -->
-
-                <span class="link-block">
-                  <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-quote-right"></i></span>
-                    <span>BibTeX</span>
-                  </a>
-                </span>
-              </div>
-            </div>
+    <div class="switch pipe-switch" id="pipe-switch">
+      <div class="switch-list" role="tablist" aria-label="Stages of the method">
+        <button class="switch-tab" role="tab" type="button" id="tab-ov" aria-controls="panel-ov" aria-selected="true"><b>Overview</b><span>three stages and their output</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-a" aria-controls="panel-a" aria-selected="false" tabindex="-1"><b>(a) Contact generation</b><span>human contacts with roles</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1"><b>(b) Contact alignment</b><span>operating and holding contacts</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1"><b>(c) Grasp stability</b><span>under functional constraints</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-d" aria-controls="panel-d" aria-selected="false" tabindex="-1"><b>(d) Functional grasps</b><span>on three hands</span></button>
+      </div>
+      <div>
+        <div class="switch-panel" role="tabpanel" id="panel-ov" aria-labelledby="tab-ov" tabindex="0">
+          <h3 class="panel-title">Overview</h3>
+          <div class="prose"><p>CrossFunGrasp generates human contacts with roles, aligns the operating and holding contacts with the target hand in different ways, and optimizes grasp stability under functional constraints. Its output is a functional grasp of the target hand.</p></div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a" tabindex="0">
+          <h3 class="panel-title">(a) Functional human contact generation</h3>
+          <div class="prose">
+            <p>A contact map describes where a human hand touches an object, but not what each contact is for. A CVAE therefore predicts a contact map, a part map over the 16 parts of the MANO hand and a role map at every object point. The role map separates the operating contacts on the functional part from the holding contacts.</p>
+            <p>At inference, 64 samples are drawn per object, and a task filter keeps the samples whose operating contacts lie on the part that contains <span class="m">F</span>. The finger that carries most of these contacts becomes the functional finger <span class="m">f*</span>.</p>
           </div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" tabindex="0">
+          <h3 class="panel-title">(b) Functional contact alignment with hand kinematics</h3>
+          <div class="prose">
+            <p>The task only requires the functional finger to act on <span class="m">F</span>, whereas the exact human contact points may not be reachable by a hand with different link lengths. The fingertip region of the functional finger is therefore drawn toward the nearest part of <span class="m">F</span> instead of a fixed target point.</p>
+            <p>Human hand parts are assigned to robot links, and the holding contacts guide the supporting fingers and the palm. Both are optimized under a shared wrist pose, and the holding contacts therefore favor the wrist poses from which the supporting fingers can hold the object. Penetration and contacts with <span class="m">N</span> are penalized over the entire hand.</p>
+          </div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" tabindex="0">
+          <h3 class="panel-title">(c) Grasp stability under functional constraints</h3>
+          <div class="prose">
+            <p>A placement step first restores the functional constraint for the few grasps whose fingertip region remains farther than 5&nbsp;mm from <span class="m">F</span>. The wrist pose and the supporting fingers are then optimized to resist external forces along six directions and the net wrench of the closing supporting fingers, while the functional finger keeps its joint configuration and its fingertip region stays on <span class="m">F</span>.</p>
+            <p>Finally, contact closing moves the functional finger along <span class="m v">d</span> until it touches <span class="m">F</span> and closes the supporting fingers until they touch the object.</p>
+          </div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-d" aria-labelledby="tab-d" tabindex="0">
+          <h3 class="panel-title">(d) Functional grasps</h3>
+          <div class="prose"><p>The functional finger operates the trigger on the X-Hand, the Shadow Hand and the Allegro Hand, which differ in finger number, link length and joint configuration.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <video poster="static/images/teaser_poster.jpg" id="tree" autoplay controls muted loop playsinline height="100%" preload="metadata">
-        <source src="static/videos/teaser.mp4" type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        Using an object requires a functional grasp, in which a functional finger operates the functional part, such as the trigger of a drill, while the supporting fingers hold the object. Without finger roles, every finger of CEDex holds the drill and the trigger remains untouched. CrossFunGrasp places its functional finger (orange) on the trigger.
-      </h2>
-      <div class="key-results">
-        <div><b class="accent">80.0%</b><span>Average functional success rate on nine objects and three hands in simulation</span></div>
-        <div><b>29.6%</b><span>Highest average functional success rate among five state-of-the-art methods</span></div>
-        <div><b class="accent">78.0%</b><span>Functional success rate on a real X-Hand over 50 trials</span></div>
-        <div><b>2.9 mm</b><span>Median distance from the functional finger to the functional part</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Using an object requires a functional grasp, in which a functional finger operates the functional part, such as the trigger of a drill, while the supporting fingers hold the object. Cross-embodiment grasp synthesis generates stable grasps for different dexterous hands but does not consider how the object is used, whereas functional grasping methods rely on hand-specific training or hand pose retargeting, limiting their adaptation to different kinematic structures. Moreover, placing the functional finger restricts the wrist pose and the supporting fingers, and existing methods do not coordinate this constraint with grasp stability. To address these challenges, we propose CrossFunGrasp, a cross-embodiment functional grasp synthesis framework that aligns human contacts with diverse hand kinematics according to finger roles while optimizing grasp stability under functional constraints. CrossFunGrasp separates the operating contacts of a human grasp from its holding contacts, aligning the functional finger with the functional part and using the holding contacts as a prior for the supporting fingers. Grasp stability is then optimized over the wrist pose and the supporting fingers while the functional finger alignment is preserved. Without training on any robot hand, CrossFunGrasp reaches an average functional success rate of 80.0% on nine objects and three hands, against at most 29.6% for five state-of-the-art methods. On a real X-Hand, it reaches a functional success rate of 78.0% on five objects. Code and data will be released.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-
-<!-- Video (local file; the YouTube module of the template is kept below, commented out) -->
-<section class="section" id="video">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Video</h2>
-    <div class="local-video">
-      <video id="mainVid" controls preload="metadata" playsinline poster="static/images/video_poster.jpg">
-        <source src="static/videos/crossfungrasp_video.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="chapters" id="chapters" aria-label="Chapters">
-      <button data-t="0">0:00 Functional grasp</button>
-      <button data-t="20.9">0:21 Challenges</button>
-      <button data-t="34.9">0:35 Method</button>
-      <button data-t="62.6">1:03 Contact maps</button>
-      <button data-t="79.4">1:19 Grasps</button>
-      <button data-t="100.2">1:40 Evaluation</button>
-      <button data-t="113.7">1:54 Baselines</button>
-      <button data-t="128.8">2:09 Results</button>
-      <button data-t="141.7">2:22 Real robot</button>
-    </div>
-  </div>
-</section>
-<!-- End video -->
-
-
-<!-- Problem formulation -->
-<section class="section hero is-light" id="problem">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Problem Formulation</h2>
-    <div class="pf-grid">
-      <div class="pf-figure">
-        <div class="pf-stage">
-          <img src="static/images/problem/drill_task_spec.webp" alt="Point cloud of a power drill, with the trigger in orange and the chuck in dark gray">
-          <img id="pfImgB" src="static/images/problem/drill_grasp_roles.webp" alt="X-Hand grasp of the power drill, with the orange index finger on the trigger and the wrist frame drawn as axes">
-          <svg id="pfSvg" viewBox="0 0 1400 1400" aria-hidden="true">
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs>
-            <g data-k="F" data-p="0" data-d="1"><circle class="rg" cx="694.9" cy="614.2" r="46" stroke="#D55E00"/><text x="752" y="716">F</text></g>
-            <g data-k="d" data-p="0" data-d="1"><line x1="531.5" y1="689.8" x2="660" y2="630.4" stroke="#111" stroke-width="9" marker-end="url(#ah)"/><text x="470" y="770" font-weight="700">d</text></g>
-            <g data-k="N" data-p="0" data-d="1"><circle class="rg" cx="318" cy="430.7" r="88" stroke="#3B4048"/><text x="232" y="318">N</text></g>
-            <g data-k="f" data-p="1" data-d="1"><ellipse class="rg" cx="720" cy="646" rx="205" ry="84" transform="rotate(-8 720 646)" stroke="#D55E00"/><text x="470" y="800">f*</text></g>
-            <g data-k="A" data-p="1" data-d="0"><circle class="rg" cx="789.3" cy="652.6" r="54" stroke="#9E3D00"/><circle cx="850.6" cy="629.6" r="10" fill="#9E3D00"/></g>
-            <g data-k="T" data-p="1" data-d="1"><circle class="rg" cx="955" cy="550" r="42" stroke="#377EB8"/><text x="1010" y="510">T</text></g>
-          </svg>
-          <img id="pfInset" class="inset" src="static/images/problem/drill_inset.webp" alt="Close-up of the fingertip region of the index finger on the trigger">
-        </div>
-        <div class="seg" id="pfSeg" role="group" aria-label="Panel">
-          <button data-v="0" aria-pressed="true">(a) Task specification</button><button data-v="1" aria-pressed="false">(b) Functional grasp</button>
-        </div>
-      </div>
-      <div class="content">
-        <p>A dexterous hand grasps an object in order to use it. The use of the object is described by a task specification with four elements, namely the functional part <span class="math">F</span>, the forbidden region <span class="math">N</span>, the pressing direction <span class="math vec">d</span> and the functional finger <span class="math">f</span>*. Select a term to locate it on the power drill.</p>
-        <div class="terms" id="pfTerms" role="group" aria-label="Terms">
-          <button data-k="F" aria-pressed="false"><span class="math">F</span>&nbsp; Functional part</button>
-          <button data-k="d" aria-pressed="false"><span class="math vec">d</span>&nbsp; Pressing direction</button>
-          <button data-k="N" aria-pressed="false"><span class="math">N</span>&nbsp; Forbidden region</button>
-          <button data-k="f" aria-pressed="false"><span class="math">f</span>*&nbsp; Functional finger</button>
-          <button data-k="A" aria-pressed="false">Fingertip region</button>
-          <button data-k="T" aria-pressed="false">Wrist pose</button>
-        </div>
-        <div class="defs" id="pfDefs" aria-live="polite">
-          <p data-k="all0">In (a), the functional part <span class="math">F</span> is the trigger, the pressing direction <span class="math vec">d</span> points into it and the forbidden region <span class="math">N</span> is the chuck. The functional finger <span class="math">f</span>* is the index finger.</p>
-          <p data-k="all1" hidden>In (b), the functional finger <span class="math">f</span>* of the X-Hand operates <span class="math">F</span> through its fingertip region, the supporting fingers hold the drill and the hand does not touch <span class="math">N</span>.</p>
-          <p data-k="F" hidden><strong>Functional part <span class="math">F</span>.</strong> The region of the object to be operated, here the trigger.</p>
-          <p data-k="d" hidden><strong>Pressing direction <span class="math vec">d</span>.</strong> The direction that points into the object at <span class="math">F</span>.</p>
-          <p data-k="N" hidden><strong>Forbidden region <span class="math">N</span>.</strong> The region that should not be touched by the hand, here the chuck.</p>
-          <p data-k="f" hidden><strong>Functional finger <span class="math">f</span>*.</strong> The finger that operates <span class="math">F</span>, here the index finger. The other fingers are the supporting fingers, which hold the object.</p>
-          <p data-k="A" hidden><strong>Fingertip region.</strong> The part of the distal link of <span class="math">f</span>* within 25 mm of the fingertip, through which <span class="math">f</span>* operates <span class="math">F</span>. The circle enlarges it.</p>
-          <p data-k="T" hidden><strong>Wrist pose <span class="math vec">T</span>.</strong> Together with the joint angles of the hand, it forms the grasp configuration.</p>
-        </div>
-        <p>Functional grasp synthesis is formulated as the optimization of grasp stability under functional constraints, in which the fingertip region of the functional finger stays within 5 mm of <span class="math">F</span> and the hand neither penetrates the object nor touches <span class="math">N</span>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End problem formulation -->
-
-
-<!-- Method -->
-<section class="section" id="method">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Method</h2>
-    <p class="section-intro">CrossFunGrasp follows the finger roles from the human grasp to the robot hand. It generates human contacts with roles, aligns the operating and holding contacts with the target hand in different ways, and optimizes grasp stability under functional constraints.</p>
-    <div class="seg-row">
-      <div class="seg" id="mSteps" role="group" aria-label="Part of the method">
-        <button data-v="o" aria-pressed="true">Overview</button><button data-v="a" aria-pressed="false">(a) Contact generation</button><button data-v="b" aria-pressed="false">(b) Contact alignment</button><button data-v="c" aria-pressed="false">(c) Stability</button><button data-v="d" aria-pressed="false">(d) Functional grasps</button>
-      </div>
-    </div>
-    <div class="pipe-scroll">
-      <figure class="pipe" id="pipe">
-        <img src="static/images/method/pipeline.webp" alt="Overview figure of CrossFunGrasp with four panels: (a) functional human contact generation, (b) functional contact alignment with hand kinematics, (c) grasp stability under functional constraints and (d) functional grasps on three hands">
-        <div class="spot" id="spot"></div>
-      </figure>
-    </div>
-    <div class="mtext">
-      <div class="content" id="mText" aria-live="polite">
-        <div data-s="o">
-          <h3>Overview</h3>
-          <p>Select a part above, click a panel in the figure or use the arrows to step through the method.</p>
-        </div>
-        <div data-s="a" hidden>
-          <h3>(a) Functional human contact generation</h3>
-          <p>A contact map describes where a human hand touches an object, but not what each contact is for. A CVAE therefore predicts a contact map, a part map over the 16 parts of the MANO hand and a role map at every object point. The role map separates the operating contacts on the functional part from the holding contacts.</p>
-          <p>At inference, 64 samples are drawn per object, and a task filter keeps the samples whose operating contacts lie on the part that contains <span class="math">F</span>. The finger that carries most of these contacts becomes the functional finger <span class="math">f</span>*.</p>
-        </div>
-        <div data-s="b" hidden>
-          <h3>(b) Functional contact alignment with hand kinematics</h3>
-          <p>The task only requires the functional finger to act on <span class="math">F</span>, whereas the exact human contact points may not be reachable by a hand with different link lengths. The fingertip region of the functional finger is therefore drawn toward the nearest part of <span class="math">F</span> instead of a fixed target point.</p>
-          <p>Human hand parts are assigned to robot links, and the holding contacts guide the supporting fingers and the palm. Both are optimized under a shared wrist pose, and the holding contacts therefore favor the wrist poses from which the supporting fingers can hold the object. Penetration and contacts with <span class="math">N</span> are penalized over the entire hand.</p>
-        </div>
-        <div data-s="c" hidden>
-          <h3>(c) Grasp stability under functional constraints</h3>
-          <p>A placement step first restores the functional constraint for the few grasps whose fingertip region remains farther than 5 mm from <span class="math">F</span>. The wrist pose and the supporting fingers are then optimized to resist external forces along six directions and the net wrench of the closing supporting fingers, while the functional finger keeps its joint configuration and its fingertip region stays on <span class="math">F</span>.</p>
-          <p>Finally, contact closing moves the functional finger along <span class="math vec">d</span> until it touches <span class="math">F</span> and closes the supporting fingers until they touch the object.</p>
-        </div>
-        <div data-s="d" hidden>
-          <h3>(d) Functional grasps</h3>
-          <p>The functional finger operates the trigger on the X-Hand, the Shadow Hand and the Allegro Hand, which differ in finger number, link length and joint configuration.</p>
-        </div>
-      </div>
-      <div class="mnav"><button id="mPrev" aria-label="Previous part">&larr;</button><button id="mNext" aria-label="Next part">&rarr;</button></div>
-    </div>
-
-  </div>
-</section>
-<!-- End method -->
-
-
-<!-- Functional human contacts -->
-<section class="section hero is-light" id="contacts">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Functional Human Contacts</h2>
-    <p class="section-intro">A human grasp is described by a contact map, a part map and a role map. The role map separates operating contacts from holding contacts, and the roles are labeled from the annotations of AffordPose and OakInk.</p>
-    <div class="cm-grid">
-      <div class="cm-left">
-        <div class="seg" id="cmObj" role="group" aria-label="Object"><button data-v="sprayer_A01008" aria-pressed="true">Trigger sprayer</button><button data-v="pump_A02015" aria-pressed="false">Lotion pump</button></div>
-        <div class="seg" id="cmMap" role="group" aria-label="Map"><button data-v="contactgen_C" aria-pressed="false">ContactGen</button><button data-v="ours_C" aria-pressed="false">Contact</button><button data-v="ours_P" aria-pressed="false">Part</button><button data-v="ours_R" aria-pressed="true">Role</button></div>
-        <div class="cm-view">
-          <video id="cmVid" data-auto muted loop playsinline preload="metadata" src="static/videos/contact_maps/sprayer_A01008_ours_R.mp4" aria-label="Rotating contact map"></video>
-          <div class="content" id="cmTxt">
-            <p data-v="contactgen_C" hidden><strong>ContactGen.</strong> The original ContactGen predicts contact probability without roles and concentrates its contacts on the body.</p>
-            <p data-v="ours_C" hidden><strong>Contact map.</strong> The contact probability of each object point, from light yellow to dark red.</p>
-            <p data-v="ours_P" hidden><strong>Part map.</strong> The closest of the 16 parts of the MANO hand at each contact.</p>
-            <p data-v="ours_R"><strong>Role map.</strong> Operating contacts (orange) on the trigger or pump head and holding contacts (blue) on the neck and body.</p>
-          </div>
-        </div>
-      </div>
-      <div class="funnel">
-        <h3>Task filter on the four OakInk test objects</h3>
-        <div class="r"><span><span>Samples drawn from the CVAE</span><b>256</b></span><div class="t"><i style="width:100%"></i></div></div>
-        <div class="r"><span><span>Samples with operating contacts</span><b>150</b></span><div class="t"><i style="width:58.6%"></i></div></div>
-        <div class="r"><span><span>Samples that pass the task filter</span><b>128</b></span><div class="t"><i style="width:50%"></i></div></div>
-        <div class="r"><span><span>Samples that select the index finger, the <span class="math">f</span>* of the task</span><b>118</b></span><div class="t"><i style="width:46.1%"></i></div></div>
-        <div class="r g"><span><span>ContactGen samples that pass the filter</span><b>1 of 256</b></span><div class="t"><i style="width:.4%"></i></div></div>
-        <div class="table-scroll">
-          <table class="table is-narrow is-fullwidth" style="background:transparent">
-            <thead><tr><th>FSR (%)</th><th>Shadow</th><th>Allegro</th><th>X-Hand</th></tr></thead>
-            <tbody>
-              <tr><td>Generated maps, inferred <span class="math">f</span>*</td><td>81.5</td><td>95.4</td><td>79.4</td></tr>
-              <tr><td>ContactGen maps, annotated <span class="math">f</span>*</td><td>78.4</td><td>95.2</td><td>78.3</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="footnote">The differences are not significant. The generated maps therefore replace the functional finger annotation on these categories without lowering the FSR.</p>
+  <!-- ============================ Contacts ============================ -->
+  <section class="act wrap" id="contacts" aria-labelledby="contacts-h">
+    <div class="act-head">
+      <h2 class="statement" id="contacts-h">A role map separates operating contacts from holding contacts</h2>
+      <div class="prose">
+        <p>A human grasp is described by a contact map, a part map and a role map. The roles are labeled from the annotations of AffordPose and OakInk, and a CVAE trained on 36,885 of these human grasps predicts the three maps at every object point.</p>
       </div>
     </div>
 
-    <div class="fig7">
-      <h3 class="sub-title">Contact maps on the four OakInk test objects</h3>
-      <div class="seg" id="cgSeg" role="group" aria-label="Contact maps shown"><button data-v="0" aria-pressed="true">ContactGen</button><button data-v="1" aria-pressed="false">Ours</button></div>
-      <div class="fig7-stage">
-        <img src="static/images/contacts/cmap_contactgen.webp" alt="ContactGen contact maps on two trigger sprayers and two lotion pumps, concentrated on the bodies">
-        <img id="cgOurs" src="static/images/contacts/cmap_ours.webp" alt="Our contact maps on the same four objects, with orange operating contacts on the triggers and pump heads and blue holding contacts on the necks and bodies">
-      </div>
-      <img src="static/images/contacts/cmap_legend.webp" alt="Legend: contact probability color bar, orange for operate, blue for hold and a circle for the functional part F">
-      <p class="media-cap" id="cgTxt"><span data-v="0">The original ContactGen concentrates its contacts on the body. Circles enlarge <span class="math">F</span>.</span><span data-v="1" hidden>Our maps place operating contacts on the trigger or pump head and holding contacts on the neck and body. Circles enlarge <span class="math">F</span>.</span></p>
-    </div>
-  </div>
-</section>
-<!-- End functional human contacts -->
-
-
-<!-- Finger mapping -->
-<section class="section" id="mapping">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Finger Mapping</h2>
-    <p class="section-intro">Human hand parts are assigned to robot links according to the target hand kinematics. Multiple human hand parts can be assigned to the same robot link while their contact locations on the object are preserved.</p>
-    <div class="seg-row">
-      <div class="seg" id="mapSeg" role="group" aria-label="Robot hand"><button data-v="shadow" aria-pressed="false">Shadow Hand</button><button data-v="allegro" aria-pressed="false">Allegro Hand</button><button data-v="xhand" aria-pressed="true">X-Hand</button></div>
-    </div>
-    <div class="map-grid">
-      <figure>
-        <div class="map-stage" id="mapH">
-          <img data-v="shadow" src="static/images/mapping/human_for_shadow.webp" alt="MANO hand colored by its 16 parts as assigned for the Shadow Hand">
-          <img data-v="allegro" src="static/images/mapping/human_for_allegro.webp" alt="MANO hand with the little finger colored as the ring finger, as assigned for the Allegro Hand">
-          <img data-v="xhand" class="on" src="static/images/mapping/human_for_xhand.webp" alt="MANO hand with the middle segments colored as the distal segments, as assigned for the X-Hand">
+    <figure class="cmaps" id="cmaps">
+      <div class="cmaps-screens">
+        <div class="screen screen--white has-pp" data-obj="0">
+          <video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_contact_maps_sprayer.jpg?v=1" aria-label="Rotating maps of a trigger sprayer from the OakInk test split.">
+            <source src="static/videos/contact_maps_sprayer.mp4?v=1" type="video/mp4">
+          </video>
         </div>
-        <figcaption>Human hand (MANO)</figcaption>
-      </figure>
-      <div class="map-arrow"><svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10H38M30 3l9 7-9 7" fill="none" stroke="#111" stroke-width="2"/></svg><br>assigned to</div>
-      <figure>
-        <div class="map-stage" id="mapR">
-          <img data-v="shadow" src="static/images/mapping/shadow.webp" alt="Shadow Hand with its links colored by the assigned human hand parts">
-          <img data-v="allegro" src="static/images/mapping/allegro.webp" alt="Allegro Hand with its links colored by the assigned human hand parts">
-          <img data-v="xhand" class="on" src="static/images/mapping/xhand.webp" alt="X-Hand with its links colored by the assigned human hand parts">
-        </div>
-        <figcaption id="mapName">X-Hand</figcaption>
-      </figure>
-    </div>
-    <div class="content has-text-centered" id="mapTxt" style="margin-top:1rem">
-      <p data-v="shadow" hidden>The Shadow Hand has five fingers with three links each, and each human hand part is assigned to the corresponding link.</p>
-      <p data-v="allegro" hidden>The Allegro Hand has four fingers, and the human little finger is assigned to the ring finger.</p>
-      <p data-v="xhand">The index, middle, ring and little fingers of the X-Hand have two links each. Their middle segment is merged into the distal link, and the thumb keeps three segments on three links.</p>
-    </div>
-    <div class="map-legend" aria-label="Part colors">
-      <span></span><span class="h">prox.</span><span class="h">mid.</span><span class="h">dist.</span>
-      <span>Thumb</span><i style="background:#7FCEB9"></i><i style="background:#009E73"></i><i style="background:#006B4E"></i>
-      <span>Index</span><i style="background:#EAAE7F"></i><i style="background:#D55E00"></i><i style="background:#9E3D00"></i>
-      <span>Middle</span><i style="background:#7FB8D8"></i><i style="background:#0072B2"></i><i style="background:#004C77"></i>
-      <span>Ring</span><i style="background:#E5BCD3"></i><i style="background:#CC79A7"></i><i style="background:#8F5575"></i>
-      <span>Little</span><i style="background:#E9D97F"></i><i style="background:#D4B400"></i><i style="background:#907A00"></i>
-      <span>Palm</span><i style="background:#D3D8DE"></i><span></span><span></span>
-    </div>
-  </div>
-</section>
-<!-- End finger mapping -->
-
-
-<!-- Synthesized grasps -->
-<section class="section hero is-light" id="grasps">
-  <div class="container">
-    <h2 class="title is-3 has-text-centered">Functional Grasps</h2>
-    <p class="section-intro">The functional finger is shown in orange. The nine test objects of the quantitative evaluation include five objects with annotated task specifications and four objects from the OakInk test split.</p>
-    <div class="seg-row">
-      <div class="seg-group"><span class="k">Hand</span>
-        <div class="seg" id="gHand" role="group" aria-label="Hand"><button data-v="shadow" aria-pressed="false">Shadow</button><button data-v="allegro" aria-pressed="false">Allegro</button><button data-v="xhand" aria-pressed="true">X-Hand</button><button data-v="all" aria-pressed="false">All three</button></div></div>
-      <button class="pause-btn" id="gPause" aria-pressed="false">Pause clips</button>
-    </div>
-    <div class="gal" id="gal"></div>
-
-    <h3 class="sub-title">More Results</h3>
-    <div class="more-results">
-      <video data-auto muted loop playsinline preload="metadata" poster="static/images/more_results_poster.jpg" src="static/videos/more_results.mp4" aria-label="Grasps of CrossFunGrasp on twelve more objects with three hands"></video>
-    </div>
-    <p class="media-cap">CrossFunGrasp on ten more OakInk trigger sprayers and lotion pumps and on an alarm clock and a game controller, whose buttons are pressed with the thumb. Rows from top: Shadow Hand, Allegro Hand and X-Hand.</p>
-  </div>
-</section>
-<!-- End synthesized grasps -->
-
-
-<!-- Simulation evaluation -->
-<section class="section" id="evaluation">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Simulation Evaluation</h2>
-    <p class="section-intro">Each grasp is executed in Isaac Gym under external forces, with 256 grasps per object and hand.</p>
-    <div class="seg-row">
-      <div class="seg" id="simSeg" role="group" aria-label="Object and hand"><button data-v="drill_shadow" aria-pressed="true">Power drill, Shadow Hand</button><button data-v="sprayer_A01008_allegro" aria-pressed="false">Trigger sprayer, Allegro Hand</button><button data-v="camera_xhand" aria-pressed="false">Camera, X-Hand</button></div>
-    </div>
-    <div class="sim-pair">
-      <figure><video id="simA" muted playsinline preload="metadata" src="static/videos/simulation/drill_shadow_cedex.mp4" aria-label="CEDex grasp under external forces"></video><figcaption>CEDex</figcaption></figure>
-      <figure><video id="simB" muted playsinline preload="metadata" src="static/videos/simulation/drill_shadow_ours.mp4" aria-label="CrossFunGrasp grasp under external forces"></video><figcaption>CrossFunGrasp (ours)</figcaption></figure>
-    </div>
-    <dl class="metrics">
-      <dt>SR</dt><dd>Success rate. The object moves less than 2 cm under forces along six directions.</dd>
-      <dt>FSR</dt><dd>Functional success rate. A successful grasp whose functional finger lies within 1 cm of the functional part.</dd>
-      <dt>FCD</dt><dd>Functional contact distance. The median distance from the functional finger to the functional part.</dd>
-      <dt>SD</dt><dd>Simulation displacement. The mean displacement of the object under the forces.</dd>
-      <dt>Div.</dt><dd>Diversity. The mean standard deviation of the joint angles.</dd>
-    </dl>
-  </div>
-</section>
-<!-- End simulation evaluation -->
-
-
-<!-- Comparison with baselines -->
-<section class="section hero is-light" id="comparison">
-  <div class="container">
-    <h2 class="title is-3 has-text-centered">Comparison with Baselines</h2>
-    <p class="section-intro">D(R,O) Grasp and CEDex synthesize grasps across hands. DexFuncGrasp, DexGYS and DexTOG synthesize functional grasps for the Shadow Hand, which are retargeted to the other two hands with AnyTeleop. CEDex uses the same contact maps as CrossFunGrasp.</p>
-    <div class="seg-row">
-      <div class="seg-group"><span class="k">Object</span>
-        <div class="seg" id="qObj" role="group" aria-label="Object"><button data-v="drill" aria-pressed="true">Power drill</button><button data-v="sprayer" aria-pressed="false">Trigger sprayer</button></div></div>
-      <div class="seg-group"><span class="k">Hand</span>
-        <div class="seg" id="qHand" role="group" aria-label="Hand"><button data-v="shadow" aria-pressed="false">Shadow</button><button data-v="allegro" aria-pressed="false">Allegro</button><button data-v="xhand" aria-pressed="true">X-Hand</button></div></div>
-    </div>
-    <div class="qual" id="qual"></div>
-    <p class="media-cap">For each method and hand, a successful grasp close to the median FCD is shown, with its FCD below. The functional finger is shown in orange and the functional part in light orange.</p>
-
-    <div class="cmp-grid">
-      <div>
-        <h3>Results on nine objects and three hands</h3>
-        <div class="seg-row">
-          <div class="seg" id="t1m" role="group" aria-label="Metric"><button data-v="FSR" aria-pressed="true">FSR</button><button data-v="SR" aria-pressed="false">SR</button><button data-v="FCD" aria-pressed="false">FCD</button><button data-v="SD" aria-pressed="false">SD</button><button data-v="Div" aria-pressed="false">Div.</button></div>
-          <div class="seg" id="t1h" role="group" aria-label="Hand"><button data-v="avg" aria-pressed="true">Average</button><button data-v="shadow" aria-pressed="false">Shadow</button><button data-v="allegro" aria-pressed="false">Allegro</button><button data-v="xhand" aria-pressed="false">X-Hand</button></div>
-        </div>
-        <div class="bars" id="t1c"></div>
-        <p class="footnote" id="t1n" style="margin-top:.75rem"></p>
-      </div>
-      <div class="content">
-        <p>The cross-embodiment methods hold the object but do not operate it. CEDex holds the object in 78.5% of its grasps on average, whereas only 2.6% to 5.3% of its grasps are functional successes. With the same contact maps, CrossFunGrasp reaches an FSR of 73.2%, 87.9% and 78.9% on the three hands with a higher SR.</p>
-        <p>The functional grasping methods depend on their training data and on the Shadow Hand. When a hit by any finger is also counted as functional, CrossFunGrasp still exceeds every baseline on every hand by at least 26.8 points, and all differences are significant.</p>
-        <p class="footnote">† Generates Shadow Hand grasps only, retargeted to the other two hands. ‡ Its training data contain the two trigger sprayers. § Its X-Hand grasps are retargeted from its Shadow Hand grasps.</p>
-      </div>
-    </div>
-
-    <details class="t1-wrap">
-      <summary>Table I with all metrics</summary>
-      <div class="table-scroll">
-        <table class="table t1 is-fullwidth is-hoverable">
-          <thead>
-            <tr><th rowspan="2">Method</th><th colspan="4">FSR (%) ↑</th><th colspan="4">SR (%) ↑</th><th>FCD ↓</th><th>SD ↓</th><th>Div. ↑</th></tr>
-            <tr><th>Shadow</th><th>Allegro</th><th>X-Hand</th><th>Avg.</th><th>Shadow</th><th>Allegro</th><th>X-Hand</th><th>Avg.</th><th>(mm)</th><th>(mm)</th><th>(rad)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>D(R,O) Grasp§</td><td>1.8</td><td>4.9</td><td>2.7</td><td>3.1</td><td>50.1</td><td>77.2</td><td>55.1</td><td>60.8</td><td>59.5</td><td>0.45</td><td>0.322</td></tr>
-            <tr><td>CEDex</td><td>3.9</td><td>5.3</td><td>2.6</td><td>3.9</td><td>62.9</td><td>92.2</td><td>80.5</td><td>78.5</td><td>68.3</td><td>0.31</td><td>0.291</td></tr>
-            <tr><td>DexFuncGrasp†</td><td>33.4</td><td>17.2</td><td>38.0</td><td>29.6</td><td>67.9</td><td>44.6</td><td>75.7</td><td>62.7</td><td>10.8</td><td>0.70</td><td>0.168</td></tr>
-            <tr><td>DexGYS†</td><td>9.2</td><td>4.2</td><td>18.8</td><td>10.7</td><td>53.1</td><td>38.8</td><td>70.8</td><td>54.2</td><td>24.9</td><td>0.93</td><td>0.123</td></tr>
-            <tr><td>DexTOG†‡</td><td>14.9</td><td>17.3</td><td>14.2</td><td>15.5</td><td>56.8</td><td>53.6</td><td>61.7</td><td>57.4</td><td>19.6</td><td>0.55</td><td>0.198</td></tr>
-            <tr class="ours"><td>CrossFunGrasp (ours)</td><td>73.2</td><td>87.9</td><td>78.9</td><td>80.0</td><td>77.5</td><td>93.7</td><td>85.2</td><td>85.5</td><td>2.9</td><td>0.41</td><td>0.340</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="footnote">Avg. and the columns FCD, SD and Div. are averages over the three hands.</p>
-    </details>
-  </div>
-</section>
-<!-- End comparison with baselines -->
-
-
-<!-- Real-robot experiments -->
-<section class="section" id="real">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Real-Robot Experiments</h2>
-    <p class="section-intro">The grasps are deployed on a RealMan RM75-B arm with a right X-Hand. The object is segmented with SAM in the RGB-D image of an Intel RealSense D435 camera and completed with PCN, and the arm lifts the object by 15 cm and holds it for 5 s. The objects are the YCB power drill and 3D-printed replicas of the trigger sprayer, the mouse, the camera and the flashlight.</p>
-    <div class="rl-grid">
-      <div>
-        <div class="seg" id="rlTabs" role="group" aria-label="Real object">
-          <button data-v="0" aria-pressed="true">Sprayer</button><button data-v="1" aria-pressed="false">Mouse</button><button data-v="2" aria-pressed="false">Camera</button><button data-v="3" aria-pressed="false">Flashlight</button><button data-v="4" aria-pressed="false">Drill</button>
-        </div>
-        <div class="rl-stage">
-          <video id="rlVid" data-auto muted loop playsinline preload="metadata" src="static/videos/real/sprayer.mp4" aria-label="Real X-Hand grasping and lifting the object, at two times speed"></video>
-          <img id="rlImg" src="static/images/real/sprayer.jpg" alt="X-Hand holding the trigger sprayer after the lift">
-        </div>
-        <p class="media-cap" id="rlCap">Trigger sprayer. Video at 2× speed, photo after the lift. Functional part: trigger.</p>
-      </div>
-      <div>
-        <h3>Results over 10 trials per object</h3>
-        <div id="rlRows">
-          <div class="rr hd"><span>Object</span><span>FSR</span><span></span><span>SR</span><span></span></div>
-          <button class="rr on" data-v="0"><span>Trigger sprayer</span><span class="t"><i style="width:100%"></i></span><span>10/10</span><span class="t s"><i style="width:100%"></i></span><span>10/10</span></button>
-          <button class="rr" data-v="1"><span>Mouse</span><span class="t"><i style="width:60%"></i></span><span>6/10</span><span class="t s"><i style="width:70%"></i></span><span>7/10</span></button>
-          <button class="rr" data-v="2"><span>Camera</span><span class="t"><i style="width:90%"></i></span><span>9/10</span><span class="t s"><i style="width:100%"></i></span><span>10/10</span></button>
-          <button class="rr" data-v="3"><span>Flashlight</span><span class="t"><i style="width:70%"></i></span><span>7/10</span><span class="t s"><i style="width:90%"></i></span><span>9/10</span></button>
-          <button class="rr" data-v="4"><span>Power drill</span><span class="t"><i style="width:70%"></i></span><span>7/10</span><span class="t s"><i style="width:80%"></i></span><span>8/10</span></button>
-          <div class="rr tot"><span>Total</span><span class="t"><i style="width:78%"></i></span><span>39/50</span><span class="t s"><i style="width:88%"></i></span><span>44/50</span></div>
-        </div>
-        <p class="footnote" style="margin-top:.75rem">A trial succeeds if the object stays in the hand, and it is a functional success if the functional finger also rests on the functional part, which is confirmed with the fingertip tactile sensors of the X-Hand and by visual inspection.</p>
-      </div>
-    </div>
-
-    <h3 class="sub-title">The functional finger switches the drill on</h3>
-    <p class="media-cap">After the lift, only the functional finger moves 5 mm along the pressing direction to press the trigger, which switches the drill on in six of its seven functional successes.</p>
-    <div class="dr-grid">
-      <figure><video data-auto muted loop playsinline preload="metadata" src="static/videos/real/drill_full.mp4" aria-label="Full view of the X-Hand pressing the trigger of the drill"></video><figcaption>Full view</figcaption></figure>
-      <figure><video data-auto muted loop playsinline preload="metadata" src="static/videos/real/drill_close.mp4" aria-label="Close-up of the index finger pressing the trigger of the drill"></video><figcaption>Close-up</figcaption></figure>
-      <figure><img src="static/images/real/drill_on.jpg" alt="X-Hand holding the power drill with the chuck spinning"><figcaption>Drill switched on</figcaption></figure>
-    </div>
-  </div>
-</section>
-<!-- End real-robot experiments -->
-
-
-<!-- Image carousel (template module, not used)
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item">
-          <img src="static/images/carousel1.jpg" alt="First research result visualization" loading="lazy"/>
-          <h2 class="subtitle has-text-centered">First image description.</h2>
-        </div>
-        <div class="item">
-          <img src="static/images/carousel2.jpg" alt="Second research result visualization" loading="lazy"/>
-          <h2 class="subtitle has-text-centered">Second image description.</h2>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-End image carousel -->
-
-
-<!-- Youtube video (template module, not used; the local video above is used instead)
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="publication-video">
-            <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-End youtube video -->
-
-
-<!-- Video carousel (template module, not used)
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
-            <source src="static/videos/carousel1.mp4" type="video/mp4">
+        <div class="screen screen--white has-pp" data-obj="1" hidden>
+          <video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_contact_maps_pump.jpg?v=1" aria-label="Rotating maps of a lotion pump from the OakInk test split.">
+            <source src="static/videos/contact_maps_pump.mp4?v=1" type="video/mp4">
           </video>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-End video carousel -->
 
+      <div class="cmaps-ctrl">
+        <div class="stair-nav" role="group" aria-label="Object" hidden>
+          <span class="nav-label">Object</span>
+          <button class="stair-step" type="button" data-o="0" aria-pressed="true">Trigger sprayer</button>
+          <button class="stair-step" type="button" data-o="1" aria-pressed="false">Lotion pump</button>
+        </div>
+        <div class="stair-nav" role="group" aria-label="Map" hidden>
+          <span class="nav-label">Map</span>
+          <button class="stair-step" type="button" data-map="0" aria-pressed="false">ContactGen</button>
+          <button class="stair-step" type="button" data-map="1" aria-pressed="false">Contact</button>
+          <button class="stair-step" type="button" data-map="2" aria-pressed="false">Part</button>
+          <button class="stair-step" type="button" data-map="3" aria-pressed="true">Role</button>
+        </div>
+        <div class="states" aria-live="polite">
+          <p data-s="0"><b>ContactGen.</b> The original ContactGen predicts contact probability without roles and concentrates its contacts on the body.</p>
+          <p data-s="1"><b>Contact map.</b> The contact probability of each object point, from light yellow to dark red.</p>
+          <p data-s="2"><b>Part map.</b> The closest of the 16 parts of the MANO hand at each contact.</p>
+          <p class="is-on" data-s="3"><b>Role map.</b> Operating contacts (orange) on the trigger or pump head and holding contacts (blue) on the neck and body.</p>
+        </div>
 
-<!-- Paper poster (template module, not used)
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-      <iframe src="static/pdfs/sample.pdf" width="100%" height="550"></iframe>
-    </div>
-  </div>
-</section>
-End paper poster -->
-
-
-<!--BibTex citation -->
-  <section class="section hero is-light" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
-          <span class="copy-text">Copy</span>
-        </button>
+        <div class="cmaps-filter">
+          <p class="readout-title">Task filter on the four OakInk test objects</p>
+          <div class="meters">
+            <div class="meter-row meter-row--stack meter-row--fill"><span>Samples drawn from the CVAE</span><span class="meter-track"><i class="meter-fill" style="--v:100"></i></span><span class="meter-val">256</span></div>
+            <div class="meter-row meter-row--stack meter-row--fill"><span>Samples with operating contacts</span><span class="meter-track"><i class="meter-fill" style="--v:58.6"></i></span><span class="meter-val">150</span></div>
+            <div class="meter-row meter-row--stack meter-row--fill"><span>Samples that pass the task filter</span><span class="meter-track"><i class="meter-fill" style="--v:50"></i></span><span class="meter-val">128</span></div>
+            <div class="meter-row meter-row--stack meter-row--fill"><span>Samples that select the index finger, the <span class="m">f*</span> of the task</span><span class="meter-track"><i class="meter-fill" style="--v:46.1"></i></span><span class="meter-val">118</span></div>
+            <div class="meter-row meter-row--stack"><span>ContactGen samples that pass the filter</span><span class="meter-track"><i class="meter-fill" style="--v:0.4"></i></span><span class="meter-val">1</span></div>
+          </div>
+          <p class="caption">Counts out of 256 samples, 64 per object.</p>
+          <table class="tbl" style="margin-top:1.4rem">
+            <thead><tr><th scope="col">FSR (%)</th><th scope="col">Shadow</th><th scope="col">Allegro</th><th scope="col">X-Hand</th></tr></thead>
+            <tbody>
+              <tr class="is-ours"><th scope="row">Generated maps, inferred <span class="m">f*</span></th><td>81.5</td><td>95.4</td><td>79.4</td></tr>
+              <tr><th scope="row">ContactGen maps, annotated <span class="m">f*</span></th><td>78.4</td><td>95.2</td><td>78.3</td></tr>
+            </tbody>
+            <caption>The differences are not significant. The generated maps therefore replace the functional finger annotation on these categories without lowering the FSR.</caption>
+          </table>
+        </div>
       </div>
-      <!-- TODO: Replace with the final entry after the review period -->
-      <pre id="bibtex-code"><code>@misc{crossfungrasp2026,
-  title  = {CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via
-            Coordinated Optimization of Functional Contacts and Grasp Stability},
-  author = {Anonymous Authors},
-  note   = {Under review at IEEE Robotics and Automation Letters},
-  year   = {2026}
-}</code></pre>
-    </div>
+    </figure>
+
+    <figure class="sheet maps7" id="maps7">
+      <div class="sheet-paper">
+        <div class="maps7-stage">
+          <img class="is-on" data-m="0" src="static/images/maps_ours.webp?v=1" width="1138" height="348" loading="lazy" alt="Our maps on two trigger sprayers and two lotion pumps. Operating contacts in orange lie on the trigger or the pump head, and holding contacts in blue lie on the neck and body.">
+          <img data-m="1" src="static/images/maps_contactgen.webp?v=1" width="1138" height="348" loading="lazy" alt="ContactGen maps on the same four objects. The contact probability is concentrated on the body.">
+        </div>
+        <img class="maps7-legend" src="static/images/maps_legend.webp?v=1" width="1138" height="66" loading="lazy" alt="Legend: contact probability C from light yellow to dark red, roles R in orange for operate and blue for hold, and a dashed orange circle for the functional part F.">
+      </div>
+      <div class="stair-nav" role="group" aria-label="Contact maps" hidden>
+        <button class="stair-step" type="button" data-m="0" aria-pressed="true">Ours</button>
+        <button class="stair-step" type="button" data-m="1" aria-pressed="false">ContactGen</button>
+      </div>
+      <figcaption class="caption states">
+        <span class="is-on" data-s="0">Contact maps on the four OakInk test objects. Our maps place operating contacts on the trigger or pump head and holding contacts on the neck and body. Circles enlarge <span class="m">F</span>.</span>
+        <span data-s="1">Contact maps on the four OakInk test objects. The original ContactGen concentrates its contacts on the body. Circles enlarge <span class="m">F</span>.</span>
+      </figcaption>
+    </figure>
   </section>
-<!--End BibTex citation -->
-  </main>
 
+  <!-- ============================ Mapping ============================ -->
+  <section class="act wrap" id="mapping" aria-labelledby="mapping-h">
+    <div class="act-head">
+      <h2 class="statement" id="mapping-h">Human hand parts are assigned to the links of each hand</h2>
+      <div class="prose">
+        <p>The assignment follows the kinematics of the target hand. Multiple human hand parts can be assigned to the same robot link while their contact locations on the object are preserved.</p>
+      </div>
+    </div>
 
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            The authors are anonymous during double-anonymous review.
-          </p>
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
+    <div class="switch">
+      <div class="switch-list" role="tablist" aria-label="Robot hands">
+        <button class="switch-tab" role="tab" type="button" id="tab-map-shadow" aria-controls="panel-map-shadow" aria-selected="true"><b>Shadow Hand</b><span>five fingers with three links each</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-map-allegro" aria-controls="panel-map-allegro" aria-selected="false" tabindex="-1"><b>Allegro Hand</b><span>four fingers</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-map-xhand" aria-controls="panel-map-xhand" aria-selected="false" tabindex="-1"><b>X-Hand</b><span>two links on four fingers</span></button>
+      </div>
+      <div>
+        <div class="switch-panel" role="tabpanel" id="panel-map-shadow" aria-labelledby="tab-map-shadow" tabindex="0">
+          <div class="map-pair">
+            <figure><img src="static/images/mapping_human_shadow.webp?v=1" width="614" height="720" loading="lazy" alt="The MANO hand with its 16 parts colored by finger and segment."><figcaption>Human hand (MANO)</figcaption></figure>
+            <span class="map-arrow" aria-hidden="true"><svg viewBox="0 0 44 14"><path d="M2 7h38M34 2l6 5-6 5"/></svg>assigned to</span>
+            <figure><img src="static/images/mapping_shadow.webp?v=1" width="468" height="720" loading="lazy" alt="The Shadow Hand with each link colored like the human hand part assigned to it."><figcaption>Shadow Hand</figcaption></figure>
+          </div>
+          <div class="prose"><p>The Shadow Hand has five fingers with three links each, and each human hand part is assigned to the corresponding link.</p></div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-map-allegro" aria-labelledby="tab-map-allegro" tabindex="0">
+          <div class="map-pair">
+            <figure><img src="static/images/mapping_human_allegro.webp?v=1" width="614" height="720" loading="lazy" alt="The MANO hand colored as assigned to the Allegro Hand. The little finger takes the colors of the ring finger."><figcaption>Human hand (MANO)</figcaption></figure>
+            <span class="map-arrow" aria-hidden="true"><svg viewBox="0 0 44 14"><path d="M2 7h38M34 2l6 5-6 5"/></svg>assigned to</span>
+            <figure><img src="static/images/mapping_allegro.webp?v=1" width="708" height="720" loading="lazy" alt="The Allegro Hand with each link colored like the human hand part assigned to it."><figcaption>Allegro Hand</figcaption></figure>
+          </div>
+          <div class="prose"><p>The Allegro Hand has four fingers, and the human little finger is assigned to the ring finger.</p></div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-map-xhand" aria-labelledby="tab-map-xhand" tabindex="0">
+          <div class="map-pair">
+            <figure><img src="static/images/mapping_human_xhand.webp?v=1" width="614" height="720" loading="lazy" alt="The MANO hand colored as assigned to the X-Hand. On the four fingers, the middle segment takes the color of the distal link."><figcaption>Human hand (MANO)</figcaption></figure>
+            <span class="map-arrow" aria-hidden="true"><svg viewBox="0 0 44 14"><path d="M2 7h38M34 2l6 5-6 5"/></svg>assigned to</span>
+            <figure><img src="static/images/mapping_xhand.webp?v=1" width="722" height="720" loading="lazy" alt="The X-Hand with each link colored like the human hand part assigned to it."><figcaption>X-Hand</figcaption></figure>
+          </div>
+          <div class="prose"><p>The index, middle, ring and little fingers of the X-Hand have two links each. Their middle segment is merged into the distal link, and the thumb keeps three segments on three links.</p></div>
         </div>
       </div>
     </div>
-  </div>
+
+    <p class="legend">
+      <span><span class="sw" aria-hidden="true"><i style="background:#7fceb9"></i><i style="background:#009e73"></i><i style="background:#006b4e"></i></span>Thumb</span>
+      <span><span class="sw" aria-hidden="true"><i style="background:#eaae7f"></i><i style="background:#d55e00"></i><i style="background:#9e3d00"></i></span>Index</span>
+      <span><span class="sw" aria-hidden="true"><i style="background:#7fb8d8"></i><i style="background:#0072b2"></i><i style="background:#004c77"></i></span>Middle</span>
+      <span><span class="sw" aria-hidden="true"><i style="background:#e5bcd3"></i><i style="background:#cc79a7"></i><i style="background:#8f5575"></i></span>Ring</span>
+      <span><span class="sw" aria-hidden="true"><i style="background:#e9d97f"></i><i style="background:#d4b400"></i><i style="background:#907a00"></i></span>Little</span>
+      <span><span class="sw" aria-hidden="true"><i style="background:#d3d8de"></i></span>Palm</span>
+      <span class="legend-note">Each finger is shaded from its proximal to its distal segment.</span>
+    </p>
+  </section>
+
+  <!-- ============================ Grasps ============================ -->
+  <section class="act wrap" id="grasps" aria-labelledby="grasps-h">
+    <div class="act-head">
+      <h2 class="statement" id="grasps-h">Functional grasps on nine objects and three hands</h2>
+      <div class="prose">
+        <p>The nine test objects of the quantitative evaluation include five objects with annotated task specifications and four objects from the OakInk test split. The functional finger is shown in orange.</p>
+      </div>
+    </div>
+
+    <figure class="gallery" id="gallery">
+      <div class="gallery-bar">
+        <div class="stair-nav" role="group" aria-label="Hand" hidden>
+          <span class="nav-label">Hand</span>
+          <button class="stair-step" type="button" data-h="0" aria-pressed="true">Shadow Hand</button>
+          <button class="stair-step" type="button" data-h="1" aria-pressed="false">Allegro Hand</button>
+          <button class="stair-step" type="button" data-h="2" aria-pressed="false">X-Hand</button>
+        </div>
+      </div>
+      <ul class="tiles">
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_drill.jpg?v=1" aria-label="Turntable of the functional grasp on the power drill."><source src="static/videos/turn_drill.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Power drill<span>trigger, index finger</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_camera.jpg?v=1" aria-label="Turntable of the functional grasp on the camera."><source src="static/videos/turn_camera.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Camera<span>shutter, index finger</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_mouse.jpg?v=1" aria-label="Turntable of the functional grasp on the mouse."><source src="static/videos/turn_mouse.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Mouse<span>left button, index finger</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_flashlight.jpg?v=1" aria-label="Turntable of the functional grasp on the flashlight."><source src="static/videos/turn_flashlight.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Flashlight<span>switch, thumb</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_phone.jpg?v=1" aria-label="Turntable of the functional grasp on the phone."><source src="static/videos/turn_phone.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Phone<span>call button, thumb</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_sprayer_A01002.jpg?v=1" aria-label="Turntable of the functional grasp on the trigger sprayer A01002."><source src="static/videos/turn_sprayer_A01002.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Trigger sprayer A01002<span>trigger, index finger</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_sprayer_A01008.jpg?v=1" aria-label="Turntable of the functional grasp on the trigger sprayer A01008."><source src="static/videos/turn_sprayer_A01008.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Trigger sprayer A01008<span>trigger, index finger</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_pump_A02011.jpg?v=1" aria-label="Turntable of the functional grasp on the lotion pump A02011."><source src="static/videos/turn_pump_A02011.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Lotion pump A02011<span>pump head, index finger</span></p></li>
+        <li class="tile"><div class="screen screen--white has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_turn_pump_A02015.jpg?v=1" aria-label="Turntable of the functional grasp on the lotion pump A02015."><source src="static/videos/turn_pump_A02015.mp4?v=1" type="video/mp4"></video></div><p class="tile-name">Lotion pump A02015<span>pump head, index finger</span></p></li>
+      </ul>
+      <figcaption class="caption">One grasp per object and hand on a turntable. The power drill is from YCB, the camera, mouse, flashlight and phone are from ContactDB, and the trigger sprayers and lotion pumps are from OakInk.</figcaption>
+    </figure>
+
+    <figure class="after-chart">
+      <div class="wide">
+        <div class="screen screen--white has-pp">
+          <video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_more_results.jpg?v=1" style="aspect-ratio:2304/522" aria-label="Thirty-six simultaneous clips: twelve more objects grasped by the Shadow Hand, the Allegro Hand and the X-Hand.">
+            <source src="static/videos/more_results.mp4?v=1" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <figcaption class="caption">CrossFunGrasp on ten more OakInk trigger sprayers and lotion pumps and on an alarm clock and a game controller, whose buttons are pressed with the thumb. Rows from top: Shadow Hand, Allegro Hand and X-Hand.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================ Simulation ============================ -->
+  <section class="act wrap" id="simulation" aria-labelledby="simulation-h">
+    <div class="act-head">
+      <h2 class="statement" id="simulation-h">Each grasp is tested under external forces</h2>
+      <div class="prose">
+        <p>Each grasp is executed in Isaac Gym, where a grasp controller closes the hand and external forces are applied to the object along six orthogonal directions. The functional finger keeps its synthesized joint angles.</p>
+        <p>For each method, 256 grasps are evaluated per object and hand. CEDex uses the same contact maps as CrossFunGrasp.</p>
+      </div>
+    </div>
+
+    <div class="switch">
+      <div class="switch-list" role="tablist" aria-label="Simulation tests">
+        <button class="switch-tab" role="tab" type="button" id="tab-sim-drill" aria-controls="panel-sim-drill" aria-selected="true"><b>Power drill</b><span>Shadow Hand</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-sim-sprayer" aria-controls="panel-sim-sprayer" aria-selected="false" tabindex="-1"><b>Trigger sprayer</b><span>Allegro Hand</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-sim-camera" aria-controls="panel-sim-camera" aria-selected="false" tabindex="-1"><b>Camera</b><span>X-Hand</span></button>
+      </div>
+      <div>
+        <div class="switch-panel" role="tabpanel" id="panel-sim-drill" aria-labelledby="tab-sim-drill" tabindex="0">
+          <figure class="compare">
+            <div class="compare-labels" aria-hidden="true"><span class="who who--open">CEDex</span><span class="who who--cr">CrossFunGrasp</span></div>
+            <div class="compare-stage has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_hero_wide.jpg?v=1" aria-label="The power drill grasped by the Shadow Hand under external forces, CEDex on the left and CrossFunGrasp on the right."><source src="static/videos/hero_wide.mp4?v=1" type="video/mp4"></video></div>
+          </figure>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-sim-sprayer" aria-labelledby="tab-sim-sprayer" tabindex="0">
+          <figure class="compare">
+            <div class="compare-labels" aria-hidden="true"><span class="who who--open">CEDex</span><span class="who who--cr">CrossFunGrasp</span></div>
+            <div class="compare-stage has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_sim_sprayer_allegro.jpg?v=1" aria-label="A trigger sprayer grasped by the Allegro Hand under external forces, CEDex on the left and CrossFunGrasp on the right."><source src="static/videos/sim_sprayer_allegro.mp4?v=1" type="video/mp4"></video></div>
+          </figure>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-sim-camera" aria-labelledby="tab-sim-camera" tabindex="0">
+          <figure class="compare">
+            <div class="compare-labels" aria-hidden="true"><span class="who who--open">CEDex</span><span class="who who--cr">CrossFunGrasp</span></div>
+            <div class="compare-stage has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_sim_camera_xhand.jpg?v=1" aria-label="The camera grasped by the X-Hand under external forces, CEDex on the left and CrossFunGrasp on the right."><source src="static/videos/sim_camera_xhand.mp4?v=1" type="video/mp4"></video></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <dl class="metrics">
+      <div><dt>SR</dt><dd>Success rate. The object moves less than 2&nbsp;cm under forces along six directions.</dd></div>
+      <div><dt>FSR</dt><dd>Functional success rate. A successful grasp whose functional finger lies within 1&nbsp;cm of the functional part.</dd></div>
+      <div><dt>FCD</dt><dd>Functional contact distance. The median distance from the functional finger to the functional part.</dd></div>
+      <div><dt>SD</dt><dd>Simulation displacement. The mean displacement of the object under the forces.</dd></div>
+      <div><dt>Div.</dt><dd>Diversity. The mean standard deviation of the joint angles.</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============================ Results ============================ -->
+  <section class="act wrap" id="results" aria-labelledby="results-h">
+    <div class="act-head">
+      <div>
+        <h2 class="statement" id="results-h">80.0% functional success, against at most 29.6% for five methods</h2>
+        <div class="prose" style="margin-top:1.5rem">
+          <p>D(R,O) Grasp and CEDex synthesize grasps across hands. DexFuncGrasp, DexGYS and DexTOG synthesize functional grasps for the Shadow Hand, which are retargeted to the other two hands with AnyTeleop.</p>
+          <p>The cross-embodiment methods hold the object but do not operate it. CEDex holds the object in 78.5% of its grasps on average, whereas 2.6% to 5.3% of its grasps are functional successes. With the same contact maps, CrossFunGrasp reaches an FSR of 73.2%, 87.9% and 78.9% on the three hands with a higher SR.</p>
+          <p>The functional grasping methods depend on their training data and on the Shadow Hand. When a hit by any finger is also counted as functional, CrossFunGrasp still exceeds every baseline on every hand by at least 26.8 points, and all differences are significant.</p>
+        </div>
+      </div>
+
+      <figure>
+        <div class="meters meters--wide" id="meters">
+          <div class="meter-group">
+            <h3>Functional success rate <span>FSR (%)</span></h3>
+            <div class="meter-row" tabindex="0" data-method="D(R,O) Grasp" data-metric="functional success" data-v="3.1" data-hands="1.8,4.9,2.7"><span>D(R,O) Grasp§</span><span class="meter-track"><i class="meter-fill" style="--v:3.1"></i></span><span class="meter-val">3.1</span></div>
+            <div class="meter-row" tabindex="0" data-method="CEDex" data-metric="functional success" data-v="3.9" data-hands="3.9,5.3,2.6"><span>CEDex</span><span class="meter-track"><i class="meter-fill" style="--v:3.9"></i></span><span class="meter-val">3.9</span></div>
+            <div class="meter-row" tabindex="0" data-method="DexFuncGrasp" data-metric="functional success" data-v="29.6" data-hands="33.4,17.2,38.0"><span>DexFuncGrasp†</span><span class="meter-track"><i class="meter-fill" style="--v:29.6"></i></span><span class="meter-val">29.6</span></div>
+            <div class="meter-row" tabindex="0" data-method="DexGYS" data-metric="functional success" data-v="10.7" data-hands="9.2,4.2,18.8"><span>DexGYS†</span><span class="meter-track"><i class="meter-fill" style="--v:10.7"></i></span><span class="meter-val">10.7</span></div>
+            <div class="meter-row" tabindex="0" data-method="DexTOG" data-metric="functional success" data-v="15.5" data-hands="14.9,17.3,14.2"><span>DexTOG†‡</span><span class="meter-track"><i class="meter-fill" style="--v:15.5"></i></span><span class="meter-val">15.5</span></div>
+            <div class="meter-row meter-row--cr" tabindex="0" data-method="CrossFunGrasp" data-metric="functional success" data-v="80.0" data-hands="73.2,87.9,78.9"><span>CrossFunGrasp</span><span class="meter-track"><i class="meter-fill" style="--v:80.0"></i></span><span class="meter-val">80.0</span></div>
+          </div>
+          <div class="meter-group">
+            <h3>Success rate <span>SR (%)</span></h3>
+            <div class="meter-row" tabindex="0" data-method="D(R,O) Grasp" data-metric="success" data-v="60.8" data-hands="50.1,77.2,55.1"><span>D(R,O) Grasp§</span><span class="meter-track"><i class="meter-fill" style="--v:60.8"></i></span><span class="meter-val">60.8</span></div>
+            <div class="meter-row" tabindex="0" data-method="CEDex" data-metric="success" data-v="78.5" data-hands="62.9,92.2,80.5"><span>CEDex</span><span class="meter-track"><i class="meter-fill" style="--v:78.5"></i></span><span class="meter-val">78.5</span></div>
+            <div class="meter-row" tabindex="0" data-method="DexFuncGrasp" data-metric="success" data-v="62.7" data-hands="67.9,44.6,75.7"><span>DexFuncGrasp†</span><span class="meter-track"><i class="meter-fill" style="--v:62.7"></i></span><span class="meter-val">62.7</span></div>
+            <div class="meter-row" tabindex="0" data-method="DexGYS" data-metric="success" data-v="54.2" data-hands="53.1,38.8,70.8"><span>DexGYS†</span><span class="meter-track"><i class="meter-fill" style="--v:54.2"></i></span><span class="meter-val">54.2</span></div>
+            <div class="meter-row" tabindex="0" data-method="DexTOG" data-metric="success" data-v="57.4" data-hands="56.8,53.6,61.7"><span>DexTOG†‡</span><span class="meter-track"><i class="meter-fill" style="--v:57.4"></i></span><span class="meter-val">57.4</span></div>
+            <div class="meter-row meter-row--cr" tabindex="0" data-method="CrossFunGrasp" data-metric="success" data-v="85.5" data-hands="77.5,93.7,85.2"><span>CrossFunGrasp</span><span class="meter-track"><i class="meter-fill" style="--v:85.5"></i></span><span class="meter-val">85.5</span></div>
+          </div>
+          <div class="tip" id="tip" role="status" hidden></div>
+        </div>
+        <figcaption class="caption">Averages over nine objects and three hands. † Generates Shadow Hand grasps only, retargeted to the other two hands. ‡ Its training data contain the two trigger sprayers. § Its X-Hand grasps are retargeted from its Shadow Hand grasps.</figcaption>
+      </figure>
+    </div>
+
+    <details class="numbers">
+      <summary>Show all metrics as a table</summary>
+      <table class="tbl tbl--wide">
+        <thead>
+          <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="4">FSR (%) ↑</th><th scope="colgroup" colspan="4">SR (%) ↑</th><th scope="col">FCD ↓</th><th scope="col">SD ↓</th><th scope="col">Div. ↑</th></tr>
+          <tr><th scope="col">Shadow</th><th scope="col">Allegro</th><th scope="col">X-Hand</th><th scope="col">Avg.</th><th scope="col">Shadow</th><th scope="col">Allegro</th><th scope="col">X-Hand</th><th scope="col">Avg.</th><th scope="col">(mm)</th><th scope="col">(mm)</th><th scope="col">(rad)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">D(R,O) Grasp§</th><td>1.8</td><td>4.9</td><td>2.7</td><td>3.1</td><td>50.1</td><td>77.2</td><td>55.1</td><td>60.8</td><td>59.5</td><td>0.45</td><td>0.322</td></tr>
+          <tr><th scope="row">CEDex</th><td>3.9</td><td>5.3</td><td>2.6</td><td>3.9</td><td>62.9</td><td>92.2</td><td>80.5</td><td>78.5</td><td>68.3</td><td>0.31</td><td>0.291</td></tr>
+          <tr><th scope="row">DexFuncGrasp†</th><td>33.4</td><td>17.2</td><td>38.0</td><td>29.6</td><td>67.9</td><td>44.6</td><td>75.7</td><td>62.7</td><td>10.8</td><td>0.70</td><td>0.168</td></tr>
+          <tr><th scope="row">DexGYS†</th><td>9.2</td><td>4.2</td><td>18.8</td><td>10.7</td><td>53.1</td><td>38.8</td><td>70.8</td><td>54.2</td><td>24.9</td><td>0.93</td><td>0.123</td></tr>
+          <tr><th scope="row">DexTOG†‡</th><td>14.9</td><td>17.3</td><td>14.2</td><td>15.5</td><td>56.8</td><td>53.6</td><td>61.7</td><td>57.4</td><td>19.6</td><td>0.55</td><td>0.198</td></tr>
+          <tr class="is-ours"><th scope="row">CrossFunGrasp</th><td>73.2</td><td>87.9</td><td>78.9</td><td>80.0</td><td>77.5</td><td>93.7</td><td>85.2</td><td>85.5</td><td>2.9</td><td>0.41</td><td>0.340</td></tr>
+        </tbody>
+        <caption>Avg. and the columns FCD, SD and Div. are averages over the three hands.</caption>
+      </table>
+    </details>
+
+    <figure class="qual" id="qual">
+      <div class="qual-bar">
+        <div class="stair-nav" role="group" aria-label="Object" hidden>
+          <span class="nav-label">Object</span>
+          <button class="stair-step" type="button" data-o="0" aria-pressed="true">Power drill</button>
+          <button class="stair-step" type="button" data-o="1" aria-pressed="false">Trigger sprayer</button>
+        </div>
+        <div class="stair-nav" role="group" aria-label="Hand" hidden>
+          <span class="nav-label">Hand</span>
+          <button class="stair-step" type="button" data-h="0" aria-pressed="true">Shadow Hand</button>
+          <button class="stair-step" type="button" data-h="1" aria-pressed="false">Allegro Hand</button>
+          <button class="stair-step" type="button" data-h="2" aria-pressed="false">X-Hand</button>
+        </div>
+      </div>
+      <ol class="qual-row">
+        <li class="qual-cell"><img src="static/images/qual_drill_shadow.webp?v=1" width="2100" height="467" style="object-position:0% 50%" loading="lazy" alt="D(R,O) Grasp on the power drill with the Shadow Hand, FCD 60.8 mm."><p class="qual-name">D(R,O) Grasp</p><p class="qual-fcd">FCD <b>60.8</b> mm</p></li>
+        <li class="qual-cell"><img src="static/images/qual_drill_shadow.webp?v=1" width="2100" height="467" style="object-position:20% 50%" loading="lazy" alt="CEDex on the power drill with the Shadow Hand, FCD 91.3 mm."><p class="qual-name">CEDex</p><p class="qual-fcd">FCD <b>91.3</b> mm</p></li>
+        <li class="qual-cell"><img src="static/images/qual_drill_shadow.webp?v=1" width="2100" height="467" style="object-position:40% 50%" loading="lazy" alt="DexFuncGrasp on the power drill with the Shadow Hand, FCD 12.9 mm."><p class="qual-name">DexFuncGrasp</p><p class="qual-fcd">FCD <b>12.9</b> mm</p></li>
+        <li class="qual-cell"><img src="static/images/qual_drill_shadow.webp?v=1" width="2100" height="467" style="object-position:60% 50%" loading="lazy" alt="DexGYS on the power drill with the Shadow Hand, FCD 78.6 mm."><p class="qual-name">DexGYS</p><p class="qual-fcd">FCD <b>78.6</b> mm</p></li>
+        <li class="qual-cell"><img src="static/images/qual_drill_shadow.webp?v=1" width="2100" height="467" style="object-position:80% 50%" loading="lazy" alt="DexTOG on the power drill with the Shadow Hand, FCD 42.2 mm."><p class="qual-name">DexTOG</p><p class="qual-fcd">FCD <b>42.2</b> mm</p></li>
+        <li class="qual-cell qual-cell--ours"><img src="static/images/qual_drill_shadow.webp?v=1" width="2100" height="467" style="object-position:100% 50%" loading="lazy" alt="CrossFunGrasp on the power drill with the Shadow Hand, FCD 2.8 mm."><p class="qual-name">CrossFunGrasp</p><p class="qual-fcd">FCD <b>2.8</b> mm</p></li>
+      </ol>
+      <figcaption class="caption">For each method and hand, a successful grasp close to the median FCD is shown, with its FCD below. The functional finger is shown in orange and the functional part in light orange.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================ Real robot ============================ -->
+  <section class="act wrap" id="real" aria-labelledby="real-h">
+    <div class="act-head">
+      <h2 class="statement" id="real-h">78.0% functional success on a real X-Hand</h2>
+      <div class="prose">
+        <p>The grasps are deployed on a RealMan RM75-B arm with a right X-Hand. The object is segmented with SAM in the RGB-D image of an Intel RealSense D435 camera and completed with PCN, and the arm lifts the object by 15&nbsp;cm and holds it for 5&nbsp;s.</p>
+        <p>The objects are the YCB power drill and 3D-printed replicas of the trigger sprayer, the mouse, the camera and the flashlight. A trial succeeds if the object stays in the hand, and it is a functional success if the functional finger also rests on the functional part, which is confirmed with the fingertip tactile sensors of the X-Hand and by visual inspection.</p>
+      </div>
+    </div>
+
+    <div class="switch">
+      <div class="switch-list" role="tablist" aria-label="Real objects">
+        <button class="switch-tab" role="tab" type="button" id="tab-real-sprayer" aria-controls="panel-real-sprayer" aria-selected="true"><b>Trigger sprayer</b><span>10 of 10 functional successes</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-real-mouse" aria-controls="panel-real-mouse" aria-selected="false" tabindex="-1"><b>Mouse</b><span>6 of 10 functional successes</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-real-camera" aria-controls="panel-real-camera" aria-selected="false" tabindex="-1"><b>Camera</b><span>9 of 10 functional successes</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-real-flashlight" aria-controls="panel-real-flashlight" aria-selected="false" tabindex="-1"><b>Flashlight</b><span>7 of 10 functional successes</span></button>
+        <button class="switch-tab" role="tab" type="button" id="tab-real-drill" aria-controls="panel-real-drill" aria-selected="false" tabindex="-1"><b>Power drill</b><span>7 of 10 functional successes</span></button>
+      </div>
+      <div>
+        <div class="switch-panel" role="tabpanel" id="panel-real-sprayer" aria-labelledby="tab-real-sprayer" tabindex="0">
+          <div class="real-pair">
+            <div class="screen has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_real_sprayer.jpg?v=1" aria-label="The X-Hand grasps and lifts the trigger sprayer replica."><source src="static/videos/real_sprayer.mp4?v=1" type="video/mp4"></video></div>
+            <div class="photo"><img src="static/images/real_sprayer.jpg?v=1" width="720" height="1280" loading="lazy" alt="The trigger sprayer held by the X-Hand after the lift, with the index finger on the trigger."></div>
+          </div>
+          <div class="prose"><p>The index finger rests on the trigger. Functional success in 10 of 10 trials and success in 10 of 10.</p></div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-real-mouse" aria-labelledby="tab-real-mouse" tabindex="0">
+          <div class="real-pair">
+            <div class="screen has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_real_mouse.jpg?v=1" aria-label="The X-Hand grasps and lifts the mouse replica."><source src="static/videos/real_mouse.mp4?v=1" type="video/mp4"></video></div>
+            <div class="photo"><img src="static/images/real_mouse.jpg?v=1" width="720" height="1280" loading="lazy" alt="The mouse held by the X-Hand after the lift, with the index finger on the left button."></div>
+          </div>
+          <div class="prose"><p>The index finger rests on the left button. Functional success in 6 of 10 trials and success in 7 of 10.</p></div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-real-camera" aria-labelledby="tab-real-camera" tabindex="0">
+          <div class="real-pair">
+            <div class="screen has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_real_camera.jpg?v=1" aria-label="The X-Hand grasps and lifts the camera replica."><source src="static/videos/real_camera.mp4?v=1" type="video/mp4"></video></div>
+            <div class="photo"><img src="static/images/real_camera.jpg?v=1" width="720" height="1280" loading="lazy" alt="The camera held by the X-Hand after the lift, with the index finger on the shutter."></div>
+          </div>
+          <div class="prose"><p>The index finger rests on the shutter. Functional success in 9 of 10 trials and success in 10 of 10.</p></div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-real-flashlight" aria-labelledby="tab-real-flashlight" tabindex="0">
+          <div class="real-pair">
+            <div class="screen has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_real_flashlight.jpg?v=1" aria-label="The X-Hand grasps and lifts the flashlight replica."><source src="static/videos/real_flashlight.mp4?v=1" type="video/mp4"></video></div>
+            <div class="photo"><img src="static/images/real_flashlight.jpg?v=1" width="720" height="1280" loading="lazy" alt="The flashlight held by the X-Hand after the lift, with the thumb on the switch."></div>
+          </div>
+          <div class="prose"><p>The thumb rests on the switch. Functional success in 7 of 10 trials and success in 9 of 10.</p></div>
+        </div>
+        <div class="switch-panel" role="tabpanel" id="panel-real-drill" aria-labelledby="tab-real-drill" tabindex="0">
+          <div class="real-pair">
+            <div class="screen has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_real_drill.jpg?v=1" aria-label="The X-Hand grasps and lifts the YCB power drill."><source src="static/videos/real_drill.mp4?v=1" type="video/mp4"></video></div>
+            <div class="photo"><img src="static/images/real_drill.jpg?v=1" width="720" height="1280" loading="lazy" alt="The power drill held by the X-Hand after the lift, with the index finger on the trigger."></div>
+          </div>
+          <div class="prose"><p>The index finger rests on the trigger. Functional success in 7 of 10 trials and success in 8 of 10.</p></div>
+        </div>
+        <p class="caption">Videos at 2&times; speed. Photos after the lift.</p>
+      </div>
+    </div>
+
+    <details class="numbers">
+      <summary>Show the results as a table</summary>
+      <table class="tbl" style="max-width:30rem">
+        <thead><tr><th scope="col">Object</th><th scope="col">Functional successes</th><th scope="col">Successes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Trigger sprayer</th><td>10/10</td><td>10/10</td></tr>
+          <tr><th scope="row">Mouse</th><td>6/10</td><td>7/10</td></tr>
+          <tr><th scope="row">Camera</th><td>9/10</td><td>10/10</td></tr>
+          <tr><th scope="row">Flashlight</th><td>7/10</td><td>9/10</td></tr>
+          <tr><th scope="row">Power drill</th><td>7/10</td><td>8/10</td></tr>
+          <tr class="is-total"><th scope="row">Total</th><td>39/50 (78.0%)</td><td>44/50 (88.0%)</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <figure class="after-chart trio-wrap">
+      <div class="trio">
+        <div><div class="screen has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_real_drill_full.jpg?v=1" aria-label="After the lift, the index finger presses the trigger and the drill switches on."><source src="static/videos/real_drill_full.mp4?v=1" type="video/mp4"></video></div><p class="media-label">Full view</p></div>
+        <div><div class="screen has-pp"><video class="clip" controls muted loop playsinline preload="none" poster="static/images/poster_real_drill_close.jpg?v=1" aria-label="Close-up of the index finger pressing the trigger."><source src="static/videos/real_drill_close.mp4?v=1" type="video/mp4"></video></div><p class="media-label">Close-up</p></div>
+        <div><div class="photo"><img src="static/images/real_drill_on.jpg?v=1" width="720" height="1280" loading="lazy" alt="The drill held by the X-Hand while it is switched on."></div><p class="media-label">Drill switched on</p></div>
+      </div>
+      <figcaption class="caption">After the lift, only the functional finger moves 5&nbsp;mm along the pressing direction to press the trigger, which switches the drill on in six of its seven functional successes. Videos at 1&times; speed.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================ Full video ============================ -->
+  <section class="act wrap" id="video" aria-labelledby="video-h">
+    <div class="act-head">
+      <h2 class="statement" id="video-h">The full video</h2>
+      <div class="prose">
+        <p>Two minutes and 48 seconds, narrated: the task, the method, the contact maps, the comparison with the baselines and the real-robot experiments.</p>
+      </div>
+    </div>
+    <div class="screen screen--white" id="player">
+      <video controls playsinline preload="none" poster="static/images/poster_full_video.jpg?v=1" style="aspect-ratio:16/9">
+        <source src="static/videos/CrossFunGrasp_video.mp4?v=1" type="video/mp4">
+      </video>
+    </div>
+    <div class="stair-nav chapters" role="group" aria-label="Chapters of the video" hidden>
+      <button class="stair-step" type="button" data-t="0"><b>0:00</b>Functional grasp</button>
+      <button class="stair-step" type="button" data-t="21"><b>0:21</b>Challenges</button>
+      <button class="stair-step" type="button" data-t="35"><b>0:35</b>Method</button>
+      <button class="stair-step" type="button" data-t="63"><b>1:03</b>Contact maps</button>
+      <button class="stair-step" type="button" data-t="79"><b>1:19</b>Grasps</button>
+      <button class="stair-step" type="button" data-t="100"><b>1:40</b>Evaluation</button>
+      <button class="stair-step" type="button" data-t="114"><b>1:54</b>Baselines</button>
+      <button class="stair-step" type="button" data-t="129"><b>2:09</b>Results</button>
+      <button class="stair-step" type="button" data-t="142"><b>2:22</b>Real robot</button>
+    </div>
+  </section>
+
+  <!-- ============================ Citation and abstract ============================ -->
+  <section class="act wrap" id="cite" aria-labelledby="cite-h">
+    <div class="act-head">
+      <h2 class="statement" id="cite-h">Cite the paper</h2>
+      <div class="bib">
+        <!-- TODO (after the review): replace the author and note lines, e.g. journal = {IEEE Robotics and Automation Letters} -->
+        <pre id="bibtex" tabindex="0">@misc{crossfungrasp2026,
+  title  = {{CrossFunGrasp}: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability},
+  author = {Anonymous Authors},
+  note   = {Under review at IEEE Robotics and Automation Letters},
+  year   = {2026}
+}</pre>
+        <button class="btn bib-copy" type="button" id="bib-copy">Copy BibTeX</button>
+        <details class="abstract">
+          <summary>Read the abstract</summary>
+          <p>Using an object requires a functional grasp, in which a functional finger operates the functional part, such as the trigger of a drill, while the supporting fingers hold the object. Cross-embodiment grasp synthesis generates stable grasps for different dexterous hands but does not consider how the object is used, whereas functional grasping methods rely on hand-specific training or hand pose retargeting, limiting their adaptation to different kinematic structures. Moreover, placing the functional finger restricts the wrist pose and the supporting fingers, and existing methods do not coordinate this constraint with grasp stability. To address these challenges, we propose CrossFunGrasp, a cross-embodiment functional grasp synthesis framework that aligns human contacts with diverse hand kinematics according to finger roles while optimizing grasp stability under functional constraints. CrossFunGrasp separates the operating contacts of a human grasp from its holding contacts, aligning the functional finger with the functional part and using the holding contacts as a prior for the supporting fingers. Grasp stability is then optimized over the wrist pose and the supporting fingers while the functional finger alignment is preserved. Without training on any robot hand, CrossFunGrasp reaches an average functional success rate of 80.0% on nine objects and three hands, against at most 29.6% for five state-of-the-art methods. On a real X-Hand, it reaches a functional success rate of 78.0% on five objects. Code and data will be released.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>CrossFunGrasp, 2026.</span>
+  <a href="#main">Back to top</a>
 </footer>
 
-<div id="tip" hidden></div>
-
-<!-- Interactive modules of this page. Each block below drives one section and can be removed together with it. -->
 <script>
-{
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// segmented toggle: marks the pressed button and calls fn(value)
-const seg = (id, fn) => {
-  const el = document.getElementById(id); if (!el) return () => {};
-  const bs = [...el.querySelectorAll('button')];
-  const mark = v => bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v))));
-  bs.forEach(b => b.addEventListener('click', () => { if (b.disabled) return; mark(b.dataset.v); fn(b.dataset.v); }));
-  return mark;
-};
-const showOnly = (sel, v, key = 'v') => $$(sel).forEach(e => { e.hidden = e.dataset[key] !== v; });
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function emit(el, name, detail) {
+    var ev; try { ev = new CustomEvent(name, { detail: detail }); } catch (err) { ev = document.createEvent("CustomEvent"); ev.initCustomEvent(name, false, false, detail); }
+    el.dispatchEvent(ev);
+  }
+  /* a group of pill buttons: one is pressed at a time */
+  function pills(btns, key, k) { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset[key] === k)); }); }
 
-/* play looping clips only while they are on screen */
-let paused = false;
-const vio = new IntersectionObserver(es => { for (const e of es) { const v = e.target; v._in = e.isIntersecting; if (e.isIntersecting && !paused) v.play().catch(() => {}); else v.pause(); } }, { threshold: .15 });
-const auto = v => { if (RM) { v.controls = true; return; } vio.observe(v); };
-$$('video[data-auto]').forEach(auto);
+  /* ---- Paper link: shows "coming soon" until ARXIV_ID is replaced ---- */
+  var PLACEHOLDER = "ARXIV" + "_ID";   /* written in two parts so that a search-and-replace of the ID leaves this check alone */
+  $$("[data-paper]").forEach(function (a) {
+    if (a.getAttribute("href").indexOf(PLACEHOLDER) === -1) { a.target = "_blank"; a.rel = "noopener"; return; }
+    a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.classList.remove("btn--solid");
+    a.textContent = "Paper coming soon on arXiv";
+  });
+  var bib = $("#bibtex");
+  if (bib && bib.textContent.indexOf(PLACEHOLDER) !== -1) bib.textContent = bib.textContent.replace("arXiv preprint arXiv:" + PLACEHOLDER, "arXiv preprint");
 
-/* video chapters */
-const mv = $('#mainVid'), chB = $$('#chapters button');
-chB.forEach(b => b.addEventListener('click', () => { mv.currentTime = +b.dataset.t; mv.play().catch(() => {}); }));
-mv.addEventListener('timeupdate', () => { let c = -1; chB.forEach((b, k) => { if (+b.dataset.t <= mv.currentTime + .05) c = k; }); chB.forEach((b, k) => b.classList.toggle('on', k === c)); });
+  /* ---- Copy BibTeX ---- */
+  var copyBtn = $("#bib-copy");
+  if (copyBtn && bib) copyBtn.addEventListener("click", function () {
+    var done = function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy BibTeX"; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bib.textContent).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents(bib); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); done(); } catch (e) {} }
+  });
 
-/* problem formulation */
-const PT = { F: 0, d: 0, N: 0, f: 1, A: 1, T: 1 }; let pfP = 0, pfK = null;
-const pfDraw = () => {
-  $('#pfImgB').style.opacity = String(pfP);
-  $$('#pfSvg g[data-k]').forEach(g => { const on = pfK ? g.dataset.k === pfK : (+g.dataset.p === pfP && g.dataset.d === '1'); g.style.opacity = on ? '1' : '0'; });
-  $('#pfInset').classList.toggle('on', pfK === 'A');
-  $$('#pfTerms button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === pfK)));
-  showOnly('#pfDefs [data-k]', pfK || ('all' + pfP), 'k');
-};
-const pfMark = seg('pfSeg', v => { pfP = +v; if (pfK && PT[pfK] !== pfP) pfK = null; pfDraw(); });
-$$('#pfTerms button').forEach(b => b.addEventListener('click', () => { const k = b.dataset.k; pfK = pfK === k ? null : k; if (pfK) { pfP = PT[k]; pfMark(pfP); } pfDraw(); }));
-pfDraw();
+  /* ---- Wide or stacked version of the hero clip ---- */
+  var mqTall = window.matchMedia("(max-width: 640px)");
+  /* A clip that will not start by itself (reduced motion, or autoplay refused, as in a phone's low power mode) shows its closing frame instead of its first */
+  function stillOf(v, tall) { return v.dataset.wide ? (tall ? v.dataset.tallStill : v.dataset.wideStill) : v.dataset.still; }
+  function posterFor(v, tall) {
+    return ((reduce || v.dataset.blocked) && stillOf(v, tall)) || (tall ? v.dataset.tallPoster : v.dataset.widePoster);
+  }
+  function showStill(v) {
+    var still = stillOf(v, mqTall.matches); if (!still) return;
+    v.poster = still; v.dataset.stillShown = "1"; emit(v, "stillshown");
+  }
+  function pickSources() {
+    $$("video[data-tall]").forEach(function (v) {
+      var tall = mqTall.matches, want = tall ? v.dataset.tall : v.dataset.wide;
+      var fig = v.closest("[data-layout]");
+      if (fig) fig.classList.toggle("is-tall", tall);
+      if (v.dataset.current === want) return;
+      var wasPlaying = !v.paused || v.autoplay;
+      v.dataset.current = want; v.poster = posterFor(v, tall); v.src = want;
+      if (wasPlaying && !reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  pickSources();
+  if (mqTall.addEventListener) mqTall.addEventListener("change", pickSources);
 
-/* method stepper: panel boxes of the overview figure in percent (left, top, right, bottom) */
-const BOX = { a: [1.4, 3.6, 37.0, 96.4], b: [37.9, 3.6, 98.3, 55.4], c: [37.9, 58.5, 70.1, 96.7], d: [71.1, 58.5, 98.3, 96.7] }, ORD = ['o', 'a', 'b', 'c', 'd'];
-let ms = 'o';
-const mDraw = () => {
-  const b = BOX[ms], s = $('#spot'); s.classList.toggle('on', !!b);
-  if (b) Object.assign(s.style, { left: b[0] + '%', top: b[1] + '%', width: (b[2] - b[0]) + '%', height: (b[3] - b[1]) + '%' });
-  showOnly('#mText [data-s]', ms, 's'); mMark(ms);
-};
-const mMark = seg('mSteps', v => { ms = v; mDraw(); });
-$('#mPrev').addEventListener('click', () => { ms = ORD[(ORD.indexOf(ms) + 4) % 5]; mDraw(); });
-$('#mNext').addEventListener('click', () => { ms = ORD[(ORD.indexOf(ms) + 1) % 5]; mDraw(); });
-$('#pipe').addEventListener('click', e => {
-  const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
-  const hit = Object.keys(BOX).find(k => { const b = BOX[k]; return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]; });
-  ms = hit && hit !== ms ? hit : 'o'; mDraw();
-});
+  /* ---- Clips play only while on screen; each has a pause button ---- */
+  var clips = $$("video.clip");
+  var ICONS = '<svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg>';
+  function tryPlay(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function (err) {
+      if (!err || err.name !== "NotAllowedError" || v.played.length || !v.paused) return;
+      /* the browser refused to start it: show the closing frame and turn the corner button into a play button */
+      v.dataset.blocked = "1"; v.dataset.userPaused = "1"; showStill(v);
+      var host = v.closest(".has-pp"), b = host && host.querySelector(".pp");
+      if (b) { b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", "Play video"); }
+    });
+  }
+  if (reduce) {
+    clips.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; showStill(v); });
+  } else {
+    clips.forEach(function (v) {
+      v.controls = false;
+      var host = v.closest(".has-pp"); if (!host) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pp"; b.innerHTML = ICONS;
+      b.setAttribute("aria-label", "Pause video"); b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var paused = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", String(paused)); b.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+        v.dataset.userPaused = paused ? "1" : "";
+        if (paused) v.pause(); else tryPlay(v);
+      });
+      host.appendChild(b);
+    });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting && !v.dataset.userPaused) tryPlay(v); else v.pause();
+        });
+      }, { threshold: 0.3 });
+      clips.forEach(function (v) { io.observe(v); });
+    } else clips.forEach(tryPlay);
+  }
 
-/* rotating contact maps: switching keeps the rotation angle */
-let cmO = 'sprayer_A01008', cmM = 'ours_R';
-const cmShow = () => {
-  const v = $('#cmVid'), t = v.currentTime || 0;
-  v.src = `static/videos/contact_maps/${cmO}_${cmM}.mp4`;
-  v.addEventListener('loadedmetadata', () => { try { v.currentTime = t; } catch (err) {} if (!RM && !paused) v.play().catch(() => {}); }, { once: true });
-  showOnly('#cmTxt [data-v]', cmM);
-};
-seg('cmObj', v => { cmO = v; cmShow(); });
-seg('cmMap', v => { cmM = v; cmShow(); });
-seg('cgSeg', v => { $('#cgOurs').style.opacity = v === '1' ? '1' : '0'; showOnly('#cgTxt [data-v]', v); });
+  /* ---- Full video: one large play button over the poster, and chapters ---- */
+  (function () {
+    var host = $("#player"); if (!host) return;
+    var v = $("video", host), b = document.createElement("button");
+    b.type = "button"; b.className = "bigplay"; b.setAttribute("aria-label", "Play the full video, 2 minutes 48 seconds, with sound");
+    b.innerHTML = '<span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0.5l9.5 5.5L2 11.5z"/></svg></span>';
+    v.controls = false; host.appendChild(b);
+    function start() { if (b.parentNode) b.remove(); v.controls = true; tryPlay(v); }
+    b.addEventListener("click", function () { start(); v.focus(); });
 
-/* finger mapping */
-const HN = { shadow: 'Shadow Hand', allegro: 'Allegro Hand', xhand: 'X-Hand' };
-seg('mapSeg', v => { $$('#mapH img, #mapR img').forEach(i => i.classList.toggle('on', i.dataset.v === v)); $('#mapName').textContent = HN[v]; showOnly('#mapTxt [data-v]', v); });
+    var nav = $(".chapters"); if (!nav) return;
+    var chap = $$("button", nav), T = chap.map(function (c) { return +c.dataset.t; });
+    chap.forEach(function (c, i) {
+      c.addEventListener("click", function () {
+        var t = T[i], seek = function () { v.currentTime = t; };
+        seek(); if (v.readyState < 1) v.addEventListener("loadedmetadata", seek, { once: true });
+        start();
+      });
+    });
+    v.addEventListener("timeupdate", function () {
+      if (b.parentNode) return;
+      var k = -1; T.forEach(function (t, i) { if (v.currentTime >= t) k = i; });
+      chap.forEach(function (c, i) { c.setAttribute("aria-pressed", String(i === k)); });
+    });
+    nav.hidden = false;
+  })();
 
-/* grasp gallery of the nine test objects: [file name, label, source, functional part, functional finger] */
-const OBJ = [
-  ['drill', 'Power drill', 'YCB', 'trigger', 'index', 'test'], ['camera', 'Camera', 'ContactDB', 'shutter', 'index', 'test'],
-  ['mouse', 'Mouse', 'ContactDB', 'left button', 'index', 'test'], ['flashlight', 'Flashlight', 'ContactDB', 'switch', 'thumb', 'test'],
-  ['phone', 'Phone', 'ContactDB', 'call button', 'thumb', 'test'],
-  ['sprayer_A01002', 'Trigger sprayer A01002', 'OakInk', 'trigger', 'index', 'test'], ['sprayer_A01008', 'Trigger sprayer A01008', 'OakInk', 'trigger', 'index', 'test'],
-  ['pump_A02011', 'Lotion pump A02011', 'OakInk', 'pump head', 'index', 'test'], ['pump_A02015', 'Lotion pump A02015', 'OakInk', 'pump head', 'index', 'test']];
-let gH = 'xhand';
-const gio = new IntersectionObserver(es => { for (const e of es) { const v = e.target; if (e.isIntersecting && !paused) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); } }, { threshold: .1 });
-const gDraw = () => {
-  gio.disconnect();
-  const hs = gH === 'all' ? Object.keys(HN) : [gH], gal = $('#gal');
-  gal.className = 'gal' + (gH === 'all' ? ' tri' : '');
-  gal.innerHTML = OBJ.map(o => `<figure class="gc"><div class="gv">${hs.map(h => `<div><video muted loop playsinline preload="none" src="static/videos/turntables/${o[0]}_${h}.mp4" aria-label="${o[1]}, ${HN[h]}"></video>${gH === 'all' ? `<span>${HN[h]}</span>` : ''}</div>`).join('')}</div><figcaption><b>${o[1]}</b>${[o[2], o[3], o[4] ? o[4] + ' finger' : ''].filter(Boolean).join(' · ')}</figcaption></figure>`).join('');
-  gal.querySelectorAll('video').forEach(v => { if (RM) { v.controls = true; v.preload = 'metadata'; } else gio.observe(v); });
-};
-seg('gHand', v => { gH = v; gDraw(); });
-$('#gPause').addEventListener('click', e => {
-  paused = !paused; const b = e.currentTarget; b.textContent = paused ? 'Play clips' : 'Pause clips'; b.setAttribute('aria-pressed', String(paused));
-  $$('video[data-auto], #gal video, #simA, #simB').forEach(v => { if (paused) v.pause(); else if (v._in !== false && !RM) v.play().catch(() => {}); });
-  if (!paused) gDraw();
-});
-gDraw();
+  /* ---- Tabs: every .switch on the page ---- */
+  $$(".switch").forEach(function (sw) {
+    var tabs = $$(".switch-tab", sw); if (!tabs.length) return;
+    tabs.forEach(function (t) { document.getElementById(t.getAttribute("aria-controls")).hidden = t.getAttribute("aria-selected") !== "true"; });
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = document.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; panel.hidden = !on;
+        if (!on) $$("video", panel).forEach(function (v) { v.pause(); });
+      });
+      if (focus) tab.focus();
+      var list = tab.parentNode;
+      if (tab.scrollIntoView && list.scrollWidth > list.clientWidth) tab.scrollIntoView({ block: "nearest", inline: "center" });
+      emit(sw, "select", tabs.indexOf(tab));
+    }
+    sw.selectTab = function (i) { select(tabs[i], false); };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(tab, false); });
+      tab.addEventListener("keydown", function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (e.key === "Home") { e.preventDefault(); select(tabs[0], true); }
+        else if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+        else if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+  });
 
-/* simulation pair: both clips restart together */
-const simA = $('#simA'), simB = $('#simB');
-const simPlay = () => { simA.currentTime = 0; simB.currentTime = 0; if (!RM && !paused) { simA.play().catch(() => {}); simB.play().catch(() => {}); } };
-simA.addEventListener('ended', simPlay);
-if (RM) { simA.controls = simB.controls = true; } else new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting && !paused) simPlay(); else { simA.pause(); simB.pause(); } } }, { threshold: .2 }).observe(simA);
-seg('simSeg', v => { simA.src = `static/videos/simulation/${v}_cedex.mp4`; simB.src = `static/videos/simulation/${v}_ours.mp4`; simPlay(); });
+  /* ---- Task: the terms locate themselves on the drill ---- */
+  (function () {
+    var fig = $("#task"); if (!fig) return;
+    var panels = $$(".panel", fig), groups = $$(".ov g[data-k]", fig), inset = $(".task-inset", fig);
+    var termBtns = $$("[data-term]", fig), panelBtns = $$("[data-panel]", fig), states = $$(".states > [data-s]", fig);
+    var PANEL = { F: 0, d: 0, N: 0, f: 1, A: 1, T: 1 }, cur = { p: 0, k: null };
+    function render() {
+      panels.forEach(function (im, i) { im.classList.toggle("is-on", i === cur.p); });
+      groups.forEach(function (g) { g.classList.toggle("is-on", +g.dataset.p === cur.p && (cur.k ? g.dataset.k === cur.k : g.dataset.d === "1")); });
+      inset.classList.toggle("is-on", cur.k === "A");
+      termBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.term === cur.k)); });
+      pills(panelBtns, "panel", cur.p);
+      var want = cur.k || "all" + cur.p;
+      states.forEach(function (s) { s.classList.toggle("is-on", s.dataset.s === want); });
+    }
+    termBtns.forEach(function (b) {
+      b.addEventListener("click", function () { var k = b.dataset.term; if (cur.k === k) cur.k = null; else { cur.k = k; cur.p = PANEL[k]; } render(); });
+    });
+    panelBtns.forEach(function (b) { b.addEventListener("click", function () { cur.p = +b.dataset.panel; cur.k = null; render(); }); });
+    $$(".stair-nav", fig).forEach(function (n) { n.hidden = false; });
+    render();
+  })();
 
-/* qualitative comparison: FCD (mm) of each shown grasp, in the order of MK */
-const MK = ['dro', 'cedex', 'dexfuncgrasp', 'dexgys', 'dextog', 'ours'];
-const MN = ['D(R,O) Grasp', 'CEDex', 'DexFuncGrasp', 'DexGYS', 'DexTOG', 'CrossFunGrasp (ours)'];
-const QF = { drill: { shadow: ['60.8', '91.3', '12.9', '78.6', '42.2', '2.8'], allegro: ['52.2', '66.0', '13.8', '68.0', '42.2', '4.0'], xhand: ['69.0', '79.2', '13.4', '74.5', '32.8', '4.2'] },
-  sprayer: { shadow: ['71.8', '154.7', '4.1', '6.8', '3.8', '2.6'], allegro: ['74.1', '97.9', '10.9', '13.2', '3.0', '0.9'], xhand: ['67.8', '117.8', '3.2', '5.1', '3.8', '1.1'] } };
-const ON = { drill: 'power drill', sprayer: 'trigger sprayer' }; let qo = 'drill', qh = 'xhand';
-const qDraw = () => { $('#qual').innerHTML = MK.map((m, i) => `<figure class="${m === 'ours' ? 'ours' : ''}"><img src="static/images/qualitative/${m}_${qh}_${qo}.webp" alt="${MN[i]} grasp of the ${ON[qo]} with the ${HN[qh]}"><figcaption><b>${MN[i]}</b><span>FCD ${QF[qo][qh][i]} mm</span></figcaption></figure>`).join(''); };
-seg('qObj', v => { qo = v; qDraw(); });
-seg('qHand', v => { qh = v; qDraw(); });
-qDraw();
+  /* ---- Method: the selected stage is lit in the figure, and a click on a panel selects its stage ---- */
+  (function () {
+    var fig = $("#pipe"), sw = $("#pipe-switch"); if (!fig || !sw || !sw.selectTab) return;
+    var stage = $(".pipe-stage", fig), spot = $(".spot", fig), cur = 0;
+    /* left, top, right and bottom of the panels (a) to (d), in percent of the figure */
+    var BOX = [null, [1.4, 3.6, 37.0, 96.4], [37.9, 3.6, 98.3, 55.4], [37.9, 58.5, 70.1, 96.7], [71.1, 58.5, 98.3, 96.7]];
+    function place(i) {
+      cur = i; var b = BOX[i]; spot.classList.toggle("is-on", !!b); if (!b) return;
+      spot.style.left = b[0] + "%"; spot.style.top = b[1] + "%"; spot.style.width = (b[2] - b[0]) + "%"; spot.style.height = (b[3] - b[1]) + "%";
+    }
+    sw.addEventListener("select", function (e) { place(e.detail); });
+    stage.addEventListener("click", function (e) {
+      var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+      for (var i = 1; i < BOX.length; i++) {
+        var b = BOX[i];
+        if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) { sw.selectTab(i === cur ? 0 : i); return; }
+      }
+      sw.selectTab(0);
+    });
+  })();
 
-/* Table I as bars (same numbers as the table) */
-const bar = (l, x, max, txt, tip, us) => { const w = (x / max * 100).toFixed(2); return `<div class="bar${us ? ' us' : ''}" data-tip="${tip}"><span class="l">${l}</span><span class="t"><i class="f" style="width:${w}%"></i></span><span class="v">${txt}</span></div>`; };
-const MT = ['D(R,O) Grasp<sup>§</sup>', 'CEDex', 'DexFuncGrasp<sup>†</sup>', 'DexGYS<sup>†</sup>', 'DexTOG<sup>†‡</sup>', 'CrossFunGrasp (ours)'];
-const T1 = { FSR: { d: 1, u: '%', hi: 1, v: { avg: [3.1, 3.9, 29.6, 10.7, 15.5, 80.0], shadow: [1.8, 3.9, 33.4, 9.2, 14.9, 73.2], allegro: [4.9, 5.3, 17.2, 4.2, 17.3, 87.9], xhand: [2.7, 2.6, 38.0, 18.8, 14.2, 78.9] } },
-  SR: { d: 1, u: '%', hi: 1, v: { avg: [60.8, 78.5, 62.7, 54.2, 57.4, 85.5], shadow: [50.1, 62.9, 67.9, 53.1, 56.8, 77.5], allegro: [77.2, 92.2, 44.6, 38.8, 53.6, 93.7], xhand: [55.1, 80.5, 75.7, 70.8, 61.7, 85.2] } },
-  FCD: { d: 1, u: ' mm', hi: 0, v: { avg: [59.5, 68.3, 10.8, 24.9, 19.6, 2.9] } },
-  SD: { d: 2, u: ' mm', hi: 0, v: { avg: [0.45, 0.31, 0.70, 0.93, 0.55, 0.41] } },
-  Div: { d: 3, u: ' rad', hi: 1, v: { avg: [0.322, 0.291, 0.168, 0.123, 0.198, 0.340] } } };
-const HA = { avg: 'average over the three hands', shadow: 'Shadow Hand', allegro: 'Allegro Hand', xhand: 'X-Hand' };
-let tm = 'FSR', th = 'avg';
-const tDraw = () => {
-  const M = T1[tm]; if (!M.v[th]) th = 'avg';
-  const xs = M.v[th], max = M.u === '%' ? 100 : Math.max(...xs);
-  $('#t1c').innerHTML = xs.map((x, i) => bar(MT[i], x, max, x.toFixed(M.d) + M.u, `${MN[i]}, ${tm}, ${HA[th]}: ${x.toFixed(M.d)}${M.u}`, i === 5)).join('');
-  $('#t1n').textContent = (M.hi ? 'Higher is better. ' : 'Lower is better. ') + (th === 'avg' ? 'Average over the three hands.' : HA[th] + '.') + (M.v.shadow ? '' : ' This metric is reported as an average only.');
-  $$('#t1h button').forEach(b => { b.disabled = !M.v[b.dataset.v]; b.setAttribute('aria-pressed', String(b.dataset.v === th)); });
-};
-seg('t1m', v => { tm = v; tDraw(); });
-seg('t1h', v => { th = v; tDraw(); });
-tDraw();
+  /* ---- Contacts: one rotating clip holds the four maps side by side, and the buttons pick one ---- */
+  (function () {
+    var fig = $("#cmaps"); if (!fig) return;
+    var screens = $$("[data-obj]", fig), vids = $$("video", fig), objBtns = $$("[data-o]", fig), mapBtns = $$("[data-map]", fig), states = $$(".states > [data-s]", fig);
+    var cur = { o: 0, m: 3 };
+    function render() {
+      screens.forEach(function (s, i) { var on = i === cur.o; s.hidden = !on; if (!on) $("video", s).pause(); });
+      vids.forEach(function (v) { v.style.objectPosition = (cur.m * 100 / 3) + "% 50%"; });
+      pills(objBtns, "o", cur.o); pills(mapBtns, "map", cur.m);
+      states.forEach(function (s) { s.classList.toggle("is-on", +s.dataset.s === cur.m); });
+    }
+    objBtns.forEach(function (b) { b.addEventListener("click", function () { cur.o = +b.dataset.o; render(); }); });
+    mapBtns.forEach(function (b) { b.addEventListener("click", function () { cur.m = +b.dataset.map; render(); }); });
+    $$(".stair-nav", fig).forEach(function (n) { n.hidden = false; });
+    render();
+  })();
 
-/* real robot: [video file, label, functional part, photo] */
-const RL = [['sprayer', 'Trigger sprayer', 'trigger', 'sprayer'], ['mouse', 'Mouse', 'left button', 'mouse'], ['camera', 'Camera', 'shutter', 'camera'], ['flashlight', 'Flashlight', 'switch', 'flashlight'], ['drill', 'Power drill', 'trigger', 'drill_lift']];
-const rlShow = i => {
-  const r = RL[i], v = $('#rlVid'), im = $('#rlImg');
-  v.src = `static/videos/real/${r[0]}.mp4`; if (!RM && !paused) v.play().catch(() => {});
-  im.src = `static/images/real/${r[3]}.jpg`; im.alt = `X-Hand holding the ${r[1].toLowerCase()} after the lift`;
-  $('#rlCap').textContent = `${r[1]}. Video at 2× speed, photo after the lift. Functional part: ${r[2]}.`;
-  $$('#rlRows button').forEach(b => b.classList.toggle('on', b.dataset.v === String(i)));
-  rlMark(i);
-};
-const rlMark = seg('rlTabs', v => rlShow(+v));
-$$('#rlRows button').forEach(b => b.addEventListener('click', () => rlShow(+b.dataset.v)));
+  /* ---- Contacts: our maps or ContactGen's on the four OakInk objects ---- */
+  (function () {
+    var fig = $("#maps7"); if (!fig) return;
+    var imgs = $$(".maps7-stage img", fig), btns = $$("[data-m]", $(".stair-nav", fig)), states = $$(".states > [data-s]", fig);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = +b.dataset.m; pills(btns, "m", k);
+        imgs.forEach(function (im) { im.classList.toggle("is-on", +im.dataset.m === k); });
+        states.forEach(function (s) { s.classList.toggle("is-on", +s.dataset.s === k); });
+      });
+    });
+    $(".stair-nav", fig).hidden = false;
+  })();
 
-/* tooltip for the bars */
-const tip = $('#tip');
-document.addEventListener('pointermove', e => {
-  const t = e.target.closest && e.target.closest('[data-tip]');
-  if (!t) { tip.hidden = true; return; }
-  tip.textContent = t.dataset.tip; tip.hidden = false;
-  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 18) + 'px';
-});
-}
+  /* ---- Grasps: each clip holds the three hands side by side, and the buttons pick one ---- */
+  (function () {
+    var fig = $("#gallery"); if (!fig) return;
+    var vids = $$("video", fig), btns = $$("[data-h]", fig);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = +b.dataset.h; pills(btns, "h", k);
+        vids.forEach(function (v) { v.style.objectPosition = (k * 50) + "% 50%"; });
+      });
+    });
+    $(".stair-nav", fig).hidden = false;
+  })();
+
+  /* ---- Results: hover and focus readout of the bars ---- */
+  (function () {
+    var box = $("#meters"), tip = $("#tip"); if (!box || !tip) return;
+    function show(row) {
+      var h = row.dataset.hands.split(","), strong = document.createElement("b"), rest = document.createElement("span");
+      strong.textContent = row.dataset.v + "% " + row.dataset.metric;
+      rest.textContent = row.dataset.method + ". Shadow Hand " + h[0] + ", Allegro Hand " + h[1] + ", X-Hand " + h[2] + ".";
+      tip.textContent = ""; tip.appendChild(strong); tip.appendChild(rest); tip.hidden = false;
+      var r = row.getBoundingClientRect(), b = box.getBoundingClientRect(), fill = $(".meter-fill", row).getBoundingClientRect();
+      var x = Math.min(Math.max(0, fill.right - b.left - tip.offsetWidth / 2), b.width - tip.offsetWidth);
+      tip.style.transform = "translate(" + x + "px," + (r.top - b.top - tip.offsetHeight - 6) + "px)";
+      box.classList.add("is-hot"); $$(".meter-row", box).forEach(function (o) { o.classList.toggle("is-hot", o === row); });
+    }
+    function hide() { tip.hidden = true; box.classList.remove("is-hot"); }
+    $$(".meter-row", box).forEach(function (row) {
+      row.addEventListener("pointerenter", function () { show(row); });
+      row.addEventListener("pointerleave", hide);
+      row.addEventListener("focus", function () { show(row); });
+      row.addEventListener("blur", hide);
+    });
+  })();
+
+  /* ---- Results: six methods on one object and hand ---- */
+  (function () {
+    var fig = $("#qual"); if (!fig) return;
+    var OBJ = ["drill", "sprayer"], HAND = ["shadow", "allegro", "xhand"];
+    var OBJ_NAME = ["power drill", "trigger sprayer"], HAND_NAME = ["Shadow Hand", "Allegro Hand", "X-Hand"];
+    var NAME = ["D(R,O) Grasp", "CEDex", "DexFuncGrasp", "DexGYS", "DexTOG", "CrossFunGrasp"];
+    /* FCD in mm of the grasp shown, in the order of NAME */
+    var FCD = {
+      drill: { shadow: [60.8, 91.3, 12.9, 78.6, 42.2, 2.8], allegro: [52.2, 66.0, 13.8, 68.0, 42.2, 4.0], xhand: [69.0, 79.2, 13.4, 74.5, 32.8, 4.2] },
+      sprayer: { shadow: [71.8, 154.7, 4.1, 6.8, 3.8, 2.6], allegro: [74.1, 97.9, 10.9, 13.2, 3.0, 0.9], xhand: [67.8, 117.8, 3.2, 5.1, 3.8, 1.1] }
+    };
+    var cells = $$(".qual-cell", fig), objBtns = $$("[data-o]", fig), handBtns = $$("[data-h]", fig), cur = { o: 0, h: 0 };
+    function src(o, h) { return "static/images/qual_" + OBJ[o] + "_" + HAND[h] + ".webp?v=1"; }
+    function render() {
+      var f = FCD[OBJ[cur.o]][HAND[cur.h]], s = src(cur.o, cur.h);
+      cells.forEach(function (c, i) {
+        var im = $("img", c); im.src = s;
+        im.alt = NAME[i] + " on the " + OBJ_NAME[cur.o] + " with the " + HAND_NAME[cur.h] + ", FCD " + f[i].toFixed(1) + " mm.";
+        $(".qual-fcd b", c).textContent = f[i].toFixed(1);
+      });
+      pills(objBtns, "o", cur.o); pills(handBtns, "h", cur.h);
+    }
+    objBtns.forEach(function (b) { b.addEventListener("click", function () { cur.o = +b.dataset.o; render(); }); });
+    handBtns.forEach(function (b) { b.addEventListener("click", function () { cur.h = +b.dataset.h; render(); }); });
+    /* fetch the other five strips once the figure is near */
+    if ("IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return; near.disconnect();
+        OBJ.forEach(function (o, i) { HAND.forEach(function (h, j) { new Image().src = src(i, j); }); });
+      }, { rootMargin: "400px 0px" });
+      near.observe(fig);
+    }
+    $$(".stair-nav", fig).forEach(function (n) { n.hidden = false; });
+  })();
+})();
 </script>
-
-<!-- Statcounter tracking code -->
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-<!-- End of Statcounter Code -->
-
 </body>
 </html>
