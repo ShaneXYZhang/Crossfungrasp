@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- =====================================================================
-       The page is anonymous for double-anonymous review.
-       Before publishing: replace PAGE_URL with the page's address.
-       After the review: search this file for "TODO".
+       When the preprint is online: replace ARXIV_ID everywhere in this file.
+       When the code is online: search this file for "TODO".
        ===================================================================== -->
 
   <title>CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability</title>
   <meta name="description" content="CrossFunGrasp synthesizes functional grasps for dexterous hands with different kinematics. Without training on any robot hand, it reaches an average functional success rate of 80.0% on nine objects and three hands.">
   <meta name="keywords" content="functional grasping, dexterous grasping, cross-embodiment, grasp synthesis, contact map, Shadow Hand, Allegro Hand, X-Hand">
-  <meta name="author" content="Anonymous Authors">
+  <meta name="author" content="Xiangyu Zhang, Aiguo Song, Linhu Wei, Xinyi Li, Xianyi Zhu, Zhiyuan Wu">
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
 
@@ -22,21 +21,33 @@
   <meta property="og:site_name" content="CrossFunGrasp">
   <meta property="og:title" content="CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis">
   <meta property="og:description" content="One finger operates the object while the others hold it, on dexterous hands with different kinematics. No training on any robot hand.">
-  <meta property="og:url" content="PAGE_URL/">
-  <meta property="og:image" content="PAGE_URL/static/images/social_preview.png?v=1">
+  <meta property="og:url" content="https://shanexyzhang.github.io/Crossfungrasp/">
+  <meta property="og:image" content="https://shanexyzhang.github.io/Crossfungrasp/static/images/social_preview.png?v=1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A Shadow Hand grasps a power drill. CEDex holds it without touching the trigger, and CrossFunGrasp places the index finger on the trigger">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis">
   <meta name="twitter:description" content="One finger operates the object while the others hold it, on dexterous hands with different kinematics. No training on any robot hand.">
-  <meta name="twitter:image" content="PAGE_URL/static/images/social_preview.png?v=1">
+  <meta name="twitter:image" content="https://shanexyzhang.github.io/Crossfungrasp/static/images/social_preview.png?v=1">
 
-  <!-- Google Scholar. TODO (after the review): add citation_author and citation_author_institution lines, as well as citation_arxiv_id -->
+  <!-- Google Scholar. TODO: add a citation_arxiv_id line when the preprint is online -->
   <meta name="citation_title" content="CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability">
+  <meta name="citation_author" content="Zhang, Xiangyu">
+  <meta name="citation_author_institution" content="Southeast University">
+  <meta name="citation_author" content="Song, Aiguo">
+  <meta name="citation_author_institution" content="Southeast University">
+  <meta name="citation_author" content="Wei, Linhu">
+  <meta name="citation_author_institution" content="Southeast University">
+  <meta name="citation_author" content="Li, Xinyi">
+  <meta name="citation_author_institution" content="Southeast University">
+  <meta name="citation_author" content="Zhu, Xianyi">
+  <meta name="citation_author_institution" content="Southeast University">
+  <meta name="citation_author" content="Wu, Zhiyuan">
+  <meta name="citation_author_institution" content="King's College London">
   <meta name="citation_publication_date" content="2026">
 
-  <link rel="canonical" href="PAGE_URL/">
+  <link rel="canonical" href="https://shanexyzhang.github.io/Crossfungrasp/">
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico?v=1">
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png?v=1">
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/source-serif-4-roman.woff2" crossorigin>
@@ -49,10 +60,18 @@
     "@type": "ScholarlyArticle",
     "headline": "CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability",
     "description": "CrossFunGrasp synthesizes functional grasps for dexterous hands with different kinematics. Without training on any robot hand, it reaches an average functional success rate of 80.0% on nine objects and three hands.",
+    "author": [
+      {"@type": "Person", "name": "Xiangyu Zhang", "affiliation": {"@type": "Organization", "name": "Southeast University"}},
+      {"@type": "Person", "name": "Aiguo Song", "affiliation": {"@type": "Organization", "name": "Southeast University"}},
+      {"@type": "Person", "name": "Linhu Wei", "affiliation": {"@type": "Organization", "name": "Southeast University"}},
+      {"@type": "Person", "name": "Xinyi Li", "affiliation": {"@type": "Organization", "name": "Southeast University"}},
+      {"@type": "Person", "name": "Xianyi Zhu", "affiliation": {"@type": "Organization", "name": "Southeast University"}},
+      {"@type": "Person", "name": "Zhiyuan Wu", "affiliation": {"@type": "Organization", "name": "King's College London"}}
+    ],
     "datePublished": "2026",
     "keywords": ["functional grasping", "dexterous grasping", "cross-embodiment", "grasp synthesis"],
-    "url": "PAGE_URL/",
-    "image": "PAGE_URL/static/images/social_preview.png?v=1"
+    "url": "https://shanexyzhang.github.io/Crossfungrasp/",
+    "image": "https://shanexyzhang.github.io/Crossfungrasp/static/images/social_preview.png?v=1"
   }
   </script>
 
@@ -109,7 +128,7 @@
     .hero { padding-top: clamp(2rem, 4.2vw, 3.25rem); }
     .title { font: 600 clamp(1.55rem, 3.9vw, 3rem)/1.1 var(--serif); letter-spacing: -.018em; color: var(--ink); max-width: 25em; text-wrap: balance; }
     .title-key { color: var(--key); }
-    /* authors on top, then the review note beside the buttons */
+    /* authors on top, then the affiliations beside the buttons */
     .hero-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5rem; row-gap: .45rem; align-items: center; margin-top: clamp(1.2rem, 2.4vw, 1.75rem); }
     .hero-meta .authors { grid-column: 1 / -1; font-size: 1.14rem; line-height: 1.6; text-wrap: balance; margin-bottom: .15rem; }
     .lede { font-size: clamp(1.15rem, 1.75vw, 1.42rem); line-height: 1.45; letter-spacing: -.004em; color: var(--ink); max-width: 27em; text-wrap: pretty; }
@@ -121,6 +140,9 @@
     .authors span { white-space: nowrap; }
     .authors a { text-decoration: none; }
     .authors a:hover { text-decoration: underline; }
+    .authors sup, .affil sup { font-size: .68em; line-height: 0; margin-left: .08em; }
+    .affil sup { margin: 0 .12em 0 0; }
+    .affil span { white-space: nowrap; margin-right: 1.15em; }
     .affil { color: var(--ink); font-size: 1rem; line-height: 1.55; grid-column: 1; grid-row: 2; }
 
     .compare { margin-top: clamp(1.6rem, 3.2vw, 2.4rem); }
@@ -383,12 +405,11 @@
   <h1 class="title">CrossFunGrasp: <span class="title-key">Cross-Embodiment Functional Grasp</span> Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability</h1>
 
   <div class="hero-meta">
-    <!-- TODO (after the review): replace with the authors, e.g. <span>Name<sup>1</sup>,</span>, and add their affiliations -->
-    <p class="authors">Anonymous Authors</p>
-    <p class="affil">Under review at IEEE Robotics and Automation Letters</p>
+    <p class="authors"><span>Xiangyu Zhang<sup>1</sup>,</span> <span>Aiguo Song<sup>1,*</sup>,</span> <span>Linhu Wei<sup>1</sup>,</span> <span>Xinyi Li<sup>1</sup>,</span> <span>Xianyi Zhu<sup>1</sup>,</span> <span>Zhiyuan Wu<sup>2</sup></span></p>
+    <p class="affil"><span><sup>1</sup>Southeast University</span> <span><sup>2</sup>King's College London</span> <span><sup>*</sup>Corresponding author</span></p>
     <p class="actions">
       <a class="btn btn--solid" href="https://arxiv.org/abs/ARXIV_ID" data-paper>Paper</a>
-      <!-- TODO (after the review): <a class="btn" href="https://github.com/...">Code</a> -->
+      <!-- TODO: <a class="btn" href="https://github.com/...">Code</a> -->
       <a class="btn" aria-disabled="true">Code coming soon</a>
       <a class="btn" href="#video">Video</a>
       <a class="btn" href="#cite">Cite</a>
@@ -965,17 +986,17 @@
     <div class="act-head">
       <h2 class="statement" id="cite-h">Cite the paper</h2>
       <div class="bib">
-        <!-- TODO (after the review): replace the author and note lines, e.g. journal = {IEEE Robotics and Automation Letters} -->
-        <pre id="bibtex" tabindex="0">@misc{crossfungrasp2026,
-  title  = {{CrossFunGrasp}: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability},
-  author = {Anonymous Authors},
-  note   = {Under review at IEEE Robotics and Automation Letters},
-  year   = {2026}
+        <!-- The journal line shows "arXiv preprint" until ARXIV_ID is replaced -->
+        <pre id="bibtex" tabindex="0">@article{zhang2026crossfungrasp,
+  title   = {{CrossFunGrasp}: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability},
+  author  = {Zhang, Xiangyu and Song, Aiguo and Wei, Linhu and Li, Xinyi and Zhu, Xianyi and Wu, Zhiyuan},
+  journal = {arXiv preprint arXiv:ARXIV_ID},
+  year    = {2026}
 }</pre>
         <button class="btn bib-copy" type="button" id="bib-copy">Copy BibTeX</button>
         <details class="abstract">
           <summary>Read the abstract</summary>
-          <p>Using an object requires a functional grasp, in which a functional finger operates the functional part, such as the trigger of a drill, while the supporting fingers hold the object. Cross-embodiment grasp synthesis generates stable grasps for different dexterous hands but does not consider how the object is used, whereas functional grasping methods rely on hand-specific training or hand pose retargeting, limiting their adaptation to different kinematic structures. Moreover, placing the functional finger restricts the wrist pose and the supporting fingers, and existing methods do not coordinate this constraint with grasp stability. To address these challenges, we propose CrossFunGrasp, a cross-embodiment functional grasp synthesis framework that aligns human contacts with diverse hand kinematics according to finger roles while optimizing grasp stability under functional constraints. CrossFunGrasp separates the operating contacts of a human grasp from its holding contacts, aligning the functional finger with the functional part and using the holding contacts as a prior for the supporting fingers. Grasp stability is then optimized over the wrist pose and the supporting fingers while the functional finger alignment is preserved. Without training on any robot hand, CrossFunGrasp reaches an average functional success rate of 80.0% on nine objects and three hands, against at most 29.6% for five state-of-the-art methods. On a real X-Hand, it reaches a functional success rate of 78.0% on five objects. Code and data will be released.</p>
+          <p>Using an object requires a functional grasp, in which a functional finger operates the functional part, such as the trigger of a drill, while the supporting fingers hold the object. Cross-embodiment grasp synthesis generates stable grasps for different dexterous hands but does not consider how the object is used, whereas functional grasping methods rely on hand-specific training or retargeting, limiting their adaptation to other hands. Moreover, placing the functional finger restricts the wrist pose and the supporting fingers, and existing methods do not coordinate this constraint with grasp stability. We propose CrossFunGrasp, a cross-embodiment functional grasp synthesis framework that separates the operating contacts of a human grasp from its holding contacts. It aligns the functional finger with the functional part and uses the holding contacts as a prior for the supporting fingers. Grasp stability is then optimized while the functional finger alignment is preserved. Without training on any robot hand, CrossFunGrasp reaches an average functional success rate of 80.0% and a grasp success rate of 85.5% on nine objects and three hands, against at most 29.6% and 78.5% for five state-of-the-art methods. On a real X-Hand, its functional success rate is 78.0%. Code and data will be released.</p>
         </details>
       </div>
     </div>
